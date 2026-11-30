@@ -1,0 +1,4145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>账镜 2026 · BillLens — 微信支付宝年度账单纯本地断网分析（免费体验）</title>
+  <style>
+/* ==========================================================================
+   BillLens 2026 — Editorial Warm Fintech Design System (Light + Dark)
+   ========================================================================== */
+
+:root {
+  --bg: #F6F5F0;
+  --surface: #FFFFFF;
+  --surface-subtle: #F8FAFC;
+  --surface-hover: #F1F5F9;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --ink: #0F172A;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+  --accent: #4F46E5;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --rose: #E11D48;
+  --rose-soft: rgba(225, 29, 72, 0.09);
+  --emerald: #059669;
+  --emerald-soft: rgba(5, 150, 105, 0.10);
+  --amber: #D97706;
+  --amber-soft: rgba(217, 119, 6, 0.11);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 22px 48px -16px rgba(15, 23, 42, 0.16);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --hm-0: #EAE8E1;
+  --hm-1: #FECDD3;
+  --hm-2: #FDA4AF;
+  --hm-3: #FB7185;
+  --hm-4: #E11D48;
+  --hm-5: #9F1239;
+}
+
+[data-theme="dark"] {
+  --bg: #0B0F1A;
+  --surface: #121827;
+  --surface-subtle: #182135;
+  --surface-hover: #1E293B;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --ink: #F8FAFC;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #94A3B8;
+  --accent: #818CF8;
+  --accent-soft: rgba(129, 140, 248, 0.14);
+  --rose: #FB7185;
+  --rose-soft: rgba(251, 113, 133, 0.14);
+  --emerald: #34D399;
+  --emerald-soft: rgba(52, 211, 153, 0.14);
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 52px -14px rgba(0, 0, 0, 0.65);
+  --hm-0: #1E293B;
+  --hm-1: #312E81;
+  --hm-2: #4F46E5;
+  --hm-3: #818CF8;
+  --hm-4: #F43F5E;
+  --hm-5: #FB7185;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* --- Top Header Bar --- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0F172A 0%, #312E81 100%);
+  display: grid;
+  place-items: center;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(49, 46, 129, 0.25);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edition-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  letter-spacing: 0.02em;
+}
+
+.edition-pill.pro {
+  background: linear-gradient(135deg, #4F46E5, #7C3AED);
+  color: #FFFFFF;
+}
+
+.edition-pill.demo {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid color-mix(in srgb, var(--emerald) 24%, transparent);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.privacy-badge:hover { transform: translateY(-1px); }
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.55);
+  animation: pulse 2.2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(5, 150, 105, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:hover { background: var(--surface-hover); border-color: var(--ink-muted); }
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: transparent;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+  background: var(--ink);
+  transform: translateY(-1px);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, #4F46E5, #6366F1);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 6px 18px -6px rgba(79, 70, 229, 0.55);
+}
+
+.btn-accent:hover {
+  filter: brightness(1.06);
+  background: linear-gradient(135deg, #4F46E5, #6366F1);
+  transform: translateY(-1px);
+}
+
+.btn-rose {
+  background: linear-gradient(135deg, #E11D48, #F43F5E);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+.btn-rose:hover { filter: brightness(1.06); background: linear-gradient(135deg, #E11D48, #F43F5E); }
+
+.btn-sm { padding: 5px 10px; font-size: 12.5px; border-radius: 8px; }
+.btn-icon { padding: 8px; width: 36px; height: 36px; }
+
+/* --- Main Container --- */
+.container {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 24px 24px 72px;
+}
+
+/* --- Hero Landing / Dropzone --- */
+.hero-wrap {
+  max-width: 880px;
+  margin: 26px auto 0;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 4.2vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+}
+
+.hero-title .grad-text {
+  background: linear-gradient(135deg, #E11D48 0%, #4F46E5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-desc {
+  max-width: 650px;
+  margin: 0 auto 28px;
+  font-size: 15.5px;
+  color: var(--ink-secondary);
+}
+
+.dropzone {
+  position: relative;
+  background: var(--surface);
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 44px 28px;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+
+.dropzone:hover, .dropzone.drag-over {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--surface) 94%, var(--accent));
+  transform: translateY(-2px);
+}
+
+.dropzone-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+.dropzone h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dropzone p {
+  margin: 0 0 20px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.format-chips {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.chip {
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.hero-cta-row {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.feature-strip {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  text-align: left;
+}
+
+@media (max-width: 820px) {
+  .feature-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .feature-strip { grid-template-columns: 1fr; }
+}
+
+.feature-mini {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.feature-mini h4 {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.feature-mini p {
+  margin: 0;
+  font-size: 12.8px;
+  color: var(--ink-muted);
+}
+
+/* --- Dashboard Layout --- */
+.hidden { display: none !important; }
+
+.demo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--surface)), color-mix(in srgb, var(--rose) 8%, var(--surface)));
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.demo-banner-text {
+  font-size: 13.8px;
+  color: var(--ink);
+}
+
+.demo-banner-text b { color: var(--accent); }
+
+.nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  overflow-x: auto;
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.tab-btn:hover { background: var(--surface-hover); color: var(--ink); }
+.tab-btn.active { background: var(--ink); color: var(--bg); }
+
+.pro-tag {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #F59E0B, #E11D48);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+/* --- Filter Toolbar --- */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.select-input, .text-input {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+
+.select-input:focus, .text-input:focus { border-color: var(--accent); }
+
+.toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-label input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+
+.clean-pill {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+}
+
+/* --- Bento Cards & Grids --- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.grid-equal-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-sub {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpi-value {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 8px 0 6px;
+}
+
+.kpi-value.expense { color: var(--rose); }
+.kpi-value.income { color: var(--emerald); }
+
+.kpi-meta {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.badge-green { background: var(--emerald-soft); color: var(--emerald); }
+.badge-rose { background: var(--rose-soft); color: var(--rose); }
+.badge-amber { background: var(--amber-soft); color: var(--amber); }
+.badge-indigo { background: var(--accent-soft); color: var(--accent); }
+
+/* --- Charts --- */
+.bl-svg-chart { width: 100%; height: auto; display: block; }
+.chart-grid-line { stroke: var(--border); stroke-width: 1; }
+.chart-axis-text { fill: var(--ink-muted); font-size: 11px; font-weight: 500; }
+.bar-rect { transition: opacity 0.15s ease; }
+.chart-bar-group:hover .bar-rect { opacity: 0.85; }
+.empty-chart { padding: 48px 16px; text-align: center; color: var(--ink-muted); font-size: 14px; }
+
+.chart-legend-inline {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.chart-legend-inline span { display: inline-flex; align-items: center; gap: 5px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+/* Donut */
+.donut-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.donut-svg-wrap { position: relative; width: 200px; height: 200px; margin: 0 auto; }
+.donut-svg { width: 100%; height: 100%; }
+.donut-track { stroke: var(--surface-hover); }
+.donut-slice { cursor: pointer; transition: opacity 0.15s ease, stroke-width 0.15s ease; }
+.donut-slice:hover { opacity: 0.84; stroke-width: 28; }
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+}
+
+.donut-center-label { font-size: 11.5px; color: var(--ink-muted); }
+.donut-center-val { font-size: 20px; font-weight: 800; margin: 2px 0; }
+.donut-center-sub { font-size: 11px; color: var(--ink-muted); }
+
+.cat-legend-list { display: flex; flex-direction: column; gap: 5px; }
+
+.cat-legend-item {
+  display: grid;
+  grid-template-columns: 10px 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease;
+}
+
+.cat-legend-item:hover { background: var(--surface-hover); }
+.cat-dot { width: 9px; height: 9px; border-radius: 3px; }
+.cat-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cat-pct { font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.cat-amt { font-weight: 700; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+/* Heatmap */
+.heatmap-scroll { overflow-x: auto; padding-bottom: 4px; }
+.heatmap-svg { width: 100%; height: auto; display: block; }
+.heatmap-label { fill: var(--ink-muted); font-size: 10px; font-weight: 500; }
+.hm-cell { cursor: pointer; transition: opacity 0.12s; }
+.hm-cell:hover { opacity: 0.78; stroke: var(--ink); stroke-width: 1; }
+.hm-l0 { fill: var(--hm-0); background: var(--hm-0); }
+.hm-l1 { fill: var(--hm-1); background: var(--hm-1); }
+.hm-l2 { fill: var(--hm-2); background: var(--hm-2); }
+.hm-l3 { fill: var(--hm-3); background: var(--hm-3); }
+.hm-l4 { fill: var(--hm-4); background: var(--hm-4); }
+.hm-l5 { fill: var(--hm-5); background: var(--hm-5); }
+
+.heatmap-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.hm-legend { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; }
+.hm-box { width: 11px; height: 11px; border-radius: 2.5px; display: inline-block; }
+
+/* Tooltip */
+.bl-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  pointer-events: none;
+  background: #0F172A;
+  color: #F8FAFC;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  max-width: 280px;
+}
+
+.bl-tooltip.visible { opacity: 1; }
+.tip-title { font-weight: 700; margin-bottom: 4px; color: #FFFFFF; }
+.tip-row { display: flex; align-items: center; gap: 6px; color: #CBD5E1; }
+.tip-row .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* Leaderboard & Lists */
+.rank-list { display: flex; flex-direction: column; gap: 10px; }
+
+.rank-item {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+}
+
+.rank-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--surface-hover);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-secondary);
+}
+
+.rank-item:nth-child(1) .rank-num { background: #FEF3C7; color: #B45309; }
+.rank-item:nth-child(2) .rank-num { background: #E2E8F0; color: #334155; }
+.rank-item:nth-child(3) .rank-num { background: #FFEDD5; color: #C2410C; }
+
+.rank-main { min-width: 0; }
+.rank-name { font-weight: 600; font-size: 13.8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rank-sub { font-size: 12px; color: var(--ink-muted); }
+.rank-amt { font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+.bar-meter {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--surface-hover);
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.bar-meter-fill { height: 100%; border-radius: 99px; }
+
+/* --- Insights Tab & Pro Gate --- */
+.persona-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #312E81 60%, #4C1D95 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.persona-badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.persona-title { margin: 0 0 6px; font-size: 26px; font-weight: 800; }
+.persona-summary { margin: 0; color: rgba(255, 255, 255, 0.82); font-size: 14.5px; max-width: 600px; }
+
+.pro-lock-wrap { position: relative; }
+
+.pro-blur-content {
+  filter: blur(5px);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.65;
+}
+
+.pro-lock-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 20px;
+}
+
+.pro-lock-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  max-width: 440px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.pro-lock-card h3 { margin: 0 0 8px; font-size: 19px; }
+.pro-lock-card p { margin: 0 0 18px; font-size: 13.8px; color: var(--ink-secondary); }
+
+/* --- Poster Studio --- */
+.poster-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.poster-preview-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+#poster-canvas {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+}
+
+.theme-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.theme-chip {
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.theme-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+.form-field { margin-bottom: 14px; }
+.form-field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--ink-secondary); }
+.form-field input[type="text"] { width: 100%; }
+
+/* --- Transactions Table --- */
+.table-wrap { overflow-x: auto; }
+
+table.tx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.3px;
+}
+
+.tx-table th {
+  text-align: left;
+  padding: 11px 10px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--border-strong);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tx-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.tx-table tr:hover td { background: var(--surface-subtle); }
+
+.src-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.src-wechat { background: rgba(7, 193, 96, 0.12); color: #07A652; }
+.src-alipay { background: rgba(22, 119, 255, 0.12); color: #1677FF; }
+.src-custom { background: var(--accent-soft); color: var(--accent); }
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* --- Budget 2027 Sandbox --- */
+.budget-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 140px 120px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  margin-bottom: 10px;
+}
+
+.budget-slider { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+/* --- Rules Manager --- */
+.rule-row {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  margin-bottom: 8px;
+}
+
+/* --- Modal --- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  max-width: 620px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px 28px;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.modal-head h3 { margin: 0; font-size: 19px; font-weight: 800; }
+.close-x { background: transparent; border: none; font-size: 22px; color: var(--ink-muted); cursor: pointer; padding: 2px 8px; border-radius: 8px; }
+.close-x:hover { background: var(--surface-hover); color: var(--ink); }
+
+.guide-step {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.guide-step h4 { margin: 0 0 6px; font-size: 14.5px; }
+.guide-step ol { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-secondary); }
+.guide-step li { margin-bottom: 4px; }
+
+.upgrade-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  font-size: 13.8px;
+}
+
+.upgrade-feature-list li {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+}
+
+.price-box {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+
+.price-now { font-size: 36px; font-weight: 900; color: var(--rose); }
+.price-old { font-size: 16px; text-decoration: line-through; color: var(--ink-muted); }
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  background: #0F172A;
+  color: #FFFFFF;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(16px);
+  opacity: 0;
+  transition: all 0.22s ease;
+  pointer-events: none;
+}
+
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2, .grid-equal-2, .poster-layout { grid-template-columns: 1fr; }
+  .donut-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .topbar-inner { padding: 10px 14px; }
+  .container { padding: 16px 14px 56px; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .budget-row { grid-template-columns: 1fr; gap: 8px; }
+  .rule-row { grid-template-columns: 1fr; }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+            <path d="M8 11h6M11 8v6"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            账镜 2026 · BillLens
+            <span id="edition-badge" class="edition-pill pro">Pro 永久离线版</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="btn-privacy" class="privacy-badge" title="点击查看隐私安全自检方法">
+        <span class="pulse-dot"></span>
+        <span>100% 本地断网运行 · 零云端上传</span>
+      </button>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-top-upload" class="btn btn-primary">+ 导入账单</button>
+        <button type="button" id="btn-guide" class="btn">导出教程</button>
+        <button type="button" id="btn-top-upgrade" class="btn btn-rose">9.9元获取 Pro 离线版</button>
+        <button type="button" id="btn-clear-data" class="btn hidden">清空</button>
+        <button type="button" id="btn-theme" class="btn btn-icon" title="切换深浅色模式">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <input type="file" id="file-input" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple class="hidden" />
+
+  <main class="container">
+    <!-- Hero Landing View -->
+    <section id="hero-view" class="hero-wrap">
+      <div class="hero-eyebrow">🔒 拔掉网线也能跑 · Win / Mac / 手机浏览器双击即用 · 零安装零报毒</div>
+      <h1 class="hero-title">把 2026 微信与支付宝账单合二为一<br/><span class="grad-text">3 秒看清钱到底花去了哪儿</span></h1>
+      <p class="hero-desc">
+        无需上传第三方网站，无需配置 Python。自动解决支付宝 GBK 乱码与微信新版 XLSX 格式，智能剔除转账/理财/退款噪音，一键生成年度消费热力图、隐形订阅体检与小红书级高清长图。
+      </p>
+
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="拖拽或点击导入微信和支付宝账单文件">
+        <div class="dropzone-icon">📂</div>
+        <h2>拖拽微信 / 支付宝账单到这里，或点击选择文件</h2>
+        <p>支持一次选中多个季度账单自动合并去重（数据仅在浏览器本机内存中运算，关闭即焚）</p>
+        <button type="button" class="btn btn-accent" style="pointer-events:none">选择 .xlsx / .csv 账单文件</button>
+        <div class="format-chips">
+          <span class="chip">✅ 微信新版 .xlsx / 旧版 .csv</span>
+          <span class="chip">✅ 支付宝 GBK .csv 自动转码</span>
+          <span class="chip">✅ 按订单号跨文件自动去重</span>
+          <span class="chip">✅ 银行卡 CSV 万能列映射</span>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <button type="button" id="btn-load-demo" class="btn btn-primary" style="padding:11px 22px;font-size:14.5px">
+          ✨ 3 秒一键体验 2026 模拟账单大屏
+        </button>
+        <button type="button" id="hero-guide-btn" class="btn" style="padding:11px 18px;font-size:14px">
+          📖 微信 / 支付宝账单怎么导出？
+        </button>
+      </div>
+
+      <div class="feature-strip">
+        <div class="feature-mini">
+          <h4>🧹 智能账单去噪</h4>
+          <p>自动识别并剔除余额宝、零钱通、信用卡/花呗还款、已关闭与退款流水，还原真实消费。</p>
+        </div>
+        <div class="feature-mini">
+          <h4>⚡ 隐形订阅侦探</h4>
+          <p>跨月自动扫描连续包月扣费与“拿铁因子”，揪出偷偷吞掉钱包的忘关会员。</p>
+        </div>
+        <div class="feature-mini">
+          <h4>🖼️ 一键年度长图</h4>
+          <p>3 套高级审美主题 + 一键金额隐私脱敏，高清 2x 导出直发小红书/朋友圈。</p>
+        </div>
+        <div class="feature-mini">
+          <h4>📊 真 Excel 导出</h4>
+          <p>清洗后一键导出多工作表标准 .xlsx 与 2027 攒钱预算规划表，WPS/Excel 零乱码。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Dashboard View -->
+    <section id="dashboard-view" class="hidden">
+      <div id="top-context-banner" class="demo-banner hidden"></div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" aria-label="功能导航">
+        <button type="button" class="tab-btn active" data-tab="overview">📊 年度总览</button>
+        <button type="button" class="tab-btn" data-tab="insights">🧠 深度诊断 <span class="pro-tag demo-only-tag">PRO</span></button>
+        <button type="button" class="tab-btn" data-tab="poster">🖼️ 年度长图海报 <span class="pro-tag demo-only-tag">PRO</span></button>
+        <button type="button" class="tab-btn" data-tab="transactions">📋 明细与规则</button>
+        <button type="button" class="tab-btn" data-tab="budget">🎯 2027 预算沙盘 <span class="pro-tag demo-only-tag">PRO</span></button>
+      </nav>
+
+      <!-- Global Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <select id="filter-year" class="select-input" aria-label="按年份筛选"></select>
+          <select id="filter-month" class="select-input" aria-label="按月份筛选"></select>
+          <select id="filter-source" class="select-input" aria-label="按平台筛选">
+            <option value="all">全部平台</option>
+            <option value="wechat">仅微信支付</option>
+            <option value="alipay">仅支付宝</option>
+            <option value="custom">其他/银行卡</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="chk-exclude-transfers" checked />
+            <span>排除转账/理财/还款</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="chk-exclude-closed" checked />
+            <span>排除退款/关闭订单</span>
+          </label>
+          <span id="noise-badge" class="clean-pill"></span>
+        </div>
+      </div>
+
+      <!-- Panel 1: Overview -->
+      <div id="panel-overview" class="tab-panel">
+        <div id="kpi-grid" class="kpi-grid"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">📈 月度收支趋势对比</h3>
+              <div class="chart-legend-inline">
+                <span><i class="legend-dot" style="background:#F43F5E"></i>支出</span>
+                <span><i class="legend-dot" style="background:#10B981"></i>收入</span>
+              </div>
+            </div>
+            <div id="chart-monthly"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🍩 消费类目占比</h3>
+              <span class="card-sub">点击任意类目下钻明细</span>
+            </div>
+            <div id="chart-donut"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-header">
+            <h3 class="card-title">🗓️ 365 天消费足迹热力图</h3>
+            <span class="card-sub">悬停任意方格查看当日消费额与最大商户</span>
+          </div>
+          <div id="chart-heatmap"></div>
+        </div>
+
+        <div class="grid-equal-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🏆 年度最常光顾商户 Top 8</h3>
+              <span class="card-sub">看看谁最受你的钱包偏爱</span>
+            </div>
+            <div id="top-merchants-list" class="rank-list"></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">💳 支付平台消费占比</h3>
+              </div>
+              <div id="platform-breakdown"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">🔥 单笔大额消费 Top 6</h3>
+              </div>
+              <div id="top-single-list" class="rank-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Deep Insights -->
+      <div id="panel-insights" class="tab-panel hidden">
+        <div id="persona-card" class="persona-hero"></div>
+        <div id="insights-body"></div>
+      </div>
+
+      <!-- Panel 3: Poster Studio -->
+      <div id="panel-poster" class="tab-panel hidden">
+        <div class="poster-layout">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🎨 年度消费长图工坊</h3>
+            </div>
+            <div class="form-field">
+              <label>选择视觉主题风格</label>
+              <div class="theme-picker">
+                <button type="button" class="theme-chip active" data-poster-theme="ivory">极简杂志白</button>
+                <button type="button" class="theme-chip" data-poster-theme="obsidian">暗夜霓虹黑</button>
+                <button type="button" class="theme-chip" data-poster-theme="matcha">森系攒钱绿</button>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="poster-title-input">自定义报告主标题</label>
+              <input type="text" id="poster-title-input" class="text-input" maxlength="20" value="我的 2026 年度消费图鉴" />
+            </div>
+            <div class="form-field">
+              <label class="toggle-label" style="padding:10px 12px;border-radius:10px;background:var(--surface-subtle);width:100%">
+                <input type="checkbox" id="poster-hide-amounts" />
+                <span><b>🔒 开启隐私脱敏模式</b>（隐藏具体金额，仅晒占比/人格/热力图）</span>
+              </label>
+            </div>
+            <button type="button" id="btn-export-poster" class="btn btn-rose" style="width:100%;padding:12px;font-size:15px">
+              ⬇️ 导出 2x 高清年度长图 (.png)
+            </button>
+            <p class="card-sub" style="margin-top:12px">输出 1800 × 3120 超清分辨率，纯前端 Canvas 本地绘制，适配小红书、朋友圈与即刻配图。</p>
+          </div>
+
+          <div class="poster-preview-wrap">
+            <canvas id="poster-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: Transactions & Rules -->
+      <div id="panel-transactions" class="tab-panel hidden">
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-header">
+            <h3 class="card-title">📋 清洗后流水明细与导出</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" id="btn-export-xlsx" class="btn btn-accent btn-sm">📊 导出标准 Excel (.xlsx)</button>
+              <button type="button" id="btn-export-csv" class="btn btn-sm">📄 导出防乱码 CSV</button>
+            </div>
+          </div>
+
+          <div class="filter-group" style="margin-bottom:14px">
+            <input type="text" id="tx-search" class="text-input" placeholder="🔍 搜索商户、商品或日期..." style="min-width:220px" />
+            <select id="tx-filter-cat" class="select-input"></select>
+            <select id="tx-filter-dir" class="select-input">
+              <option value="all">全部收支</option>
+              <option value="expense">仅支出</option>
+              <option value="income">仅收入</option>
+            </select>
+            <select id="tx-sort" class="select-input">
+              <option value="time-desc">按时间降序</option>
+              <option value="time-asc">按时间升序</option>
+              <option value="amount-desc">按金额从高到低</option>
+              <option value="amount-asc">按金额从低到高</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>交易时间</th>
+                  <th>平台</th>
+                  <th>交易对方 / 商品说明</th>
+                  <th>智能分类（可直接修改）</th>
+                  <th>金额</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="tx-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <span id="tx-page-info"></span>
+            <div style="display:flex;gap:8px">
+              <button type="button" id="tx-prev" class="btn btn-sm">上一页</button>
+              <button type="button" id="tx-next" class="btn btn-sm">下一页</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">⚙️ 自定义分类关键词规则（本地永久记忆）</h3>
+            <span class="card-sub">优先级高于内置 300+ 规则</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+            <select id="new-rule-cat" class="select-input"></select>
+            <input type="text" id="new-rule-kw" class="text-input" placeholder="输入商户关键词，多个用逗号分隔（如：公司食堂, 房东张阿姨）" style="flex:1;min-width:240px" />
+            <button type="button" id="btn-add-rule" class="btn btn-primary">+ 添加规则并重算</button>
+          </div>
+          <div id="custom-rules-list"></div>
+        </div>
+      </div>
+
+      <!-- Panel 5: 2027 Budget Sandbox -->
+      <div id="panel-budget" class="tab-panel hidden">
+        <div id="budget-summary"></div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🎯 2027 攒钱预算沙盘模拟器</h3>
+            <button type="button" id="btn-export-budget" class="btn btn-accent btn-sm">📊 导出 2027 预算表 (.xlsx)</button>
+          </div>
+          <p class="card-sub" style="margin-top:-8px;margin-bottom:16px">基于你 2026 年的真实月均花费，拖动滑块模拟 2027 年适度削减后的攒钱增量：</p>
+          <div id="budget-sliders-wrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Privacy Audit -->
+  <div id="modal-privacy" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🔒 为什么账镜 2026 绝对安全？</h3>
+        <button type="button" class="close-x" data-close-modal="modal-privacy">×</button>
+      </div>
+      <div class="guide-step">
+        <h4>1. 零后端、零 CDN、零外链请求</h4>
+        <p style="margin:0;font-size:13.5px;color:var(--ink-secondary)">整个工具就是一个独立的本地 HTML 文件，内置全部表格解析与图表引擎，不依赖任何第三方服务器或外部脚本。</p>
+      </div>
+      <div class="guide-step">
+        <h4>2. 三秒自检方法（欢迎技术党验真）</h4>
+        <ol>
+          <li>打开本页面后，直接<b>断开 Wi-Fi / 拔掉网线</b>，再导入你的账单文件——你会发现所有分析、图表、海报与 Excel 导出全部流畅运行；</li>
+          <li>或按键盘 <code>F12</code> 打开开发者工具 → 切换到 <b>Network（网络）</b> 面板 → 导入账单，可以看到发出的网络请求数严格为 <b>0</b>。</li>
+        </ol>
+      </div>
+      <div style="text-align:right">
+        <button type="button" class="btn btn-primary" data-close-modal="modal-privacy">放心了，去使用</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: WeChat & Alipay Export Guide -->
+  <div id="modal-guide" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>📖 保姆级指南：30 秒导出微信 & 支付宝账单</h3>
+        <button type="button" class="close-x" data-close-modal="modal-guide">×</button>
+      </div>
+      <div class="guide-step">
+        <h4>🟢 微信支付账单导出（支持新版 .xlsx 与旧版 .csv）</h4>
+        <ol>
+          <li>打开手机微信 → <b>我</b> → <b>服务</b> → <b>钱包</b> → 右上角 <b>账单</b>；</li>
+          <li>点击右上角 <b>常见问题</b> → <b>下载账单</b> → 选择 <b>用于个人对账</b>；</li>
+          <li>选择时间范围（微信单次最多选 3 个月，分析全年可分 4 次导出，本工具支持一次性拖入合并并自动去重！）；</li>
+          <li>填写邮箱接收压缩包，解压密码在“微信支付”公众号消息里查看，解压得到 <code>.xlsx</code> 或 <code>.csv</code> 直接拖入本页面。</li>
+        </ol>
+      </div>
+      <div class="guide-step">
+        <h4>🔵 支付宝账单导出（自动修复 GBK 乱码）</h4>
+        <ol>
+          <li>打开手机支付宝 → <b>我的</b> → <b>账单</b> → 右上角 <b>...（更多）</b> → <b>开具交易流水证明</b>；</li>
+          <li>选择 <b>用于个人对账</b> → 自定义时间范围（最长支持 1 年） → 填写接收邮箱；</li>
+          <li>在支付宝消息中心查看解压密码，解压出 <code>alipay_record_xxxx.csv</code> 文件；</li>
+          <li><b>切勿用 Excel 手动保存覆盖</b>，直接把原始 CSV 拖入本工具，会自动识别 GBK 编码并零乱码解析！</li>
+        </ol>
+      </div>
+      <div style="text-align:right">
+        <button type="button" class="btn btn-primary" data-close-modal="modal-guide">明白了，开始导入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Generic CSV/XLSX Column Mapper -->
+  <div id="modal-mapping" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🧩 万能账单列映射：<span id="map-filename"></span></h3>
+        <button type="button" class="close-x" data-close-modal="modal-mapping">×</button>
+      </div>
+      <p class="card-sub" style="margin-top:-6px;margin-bottom:14px">检测到这是自定义/银行卡账单格式，只需指定表头行与核心列即可 3 秒完成解析：</p>
+      <div class="form-field">
+        <label for="map-header-row">表头所在行</label>
+        <select id="map-header-row" class="select-input" style="width:100%"></select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-field"><label for="map-col-time">交易时间列 *</label><select id="map-col-time" class="select-input" style="width:100%"></select></div>
+        <div class="form-field"><label for="map-col-amount">金额列 *</label><select id="map-col-amount" class="select-input" style="width:100%"></select></div>
+        <div class="form-field"><label for="map-col-merchant">交易对方 / 商户列 *</label><select id="map-col-merchant" class="select-input" style="width:100%"></select></div>
+        <div class="form-field"><label for="map-col-direction">收/支方向列（可选）</label><select id="map-col-direction" class="select-input" style="width:100%"></select></div>
+      </div>
+      <div class="form-field">
+        <label for="map-col-product">商品说明 / 摘要列（可选）</label>
+        <select id="map-col-product" class="select-input" style="width:100%"></select>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+        <button type="button" class="btn" data-close-modal="modal-mapping">取消</button>
+        <button type="button" id="btn-confirm-mapping" class="btn btn-accent">确认映射并导入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Pro Upgrade (Demo Edition Only) -->
+  <div id="modal-upgrade" class="modal-backdrop hidden">
+    <div class="modal-box" style="text-align:center">
+      <div class="modal-head">
+        <h3 id="upgrade-title">升级 账镜 2026 · Pro 永久离线完整版</h3>
+        <button type="button" class="close-x" data-close-modal="modal-upgrade">×</button>
+      </div>
+      <p id="upgrade-desc" style="font-size:14px;color:var(--ink-secondary);margin-top:0"></p>
+      <div class="price-box">
+        <span id="upgrade-price-now" class="price-now num">¥9.9</span>
+        <span id="upgrade-price-old" class="price-old num">原价 ¥19.9</span>
+        <span class="badge badge-rose">早鸟买断 · 永久可用</span>
+      </div>
+      <ul class="upgrade-feature-list">
+        <li>✅ <b>永久断网单文件 Pro 版 (.html)</b>：不怕网站失效，Win / Mac / 手机离线永存</li>
+        <li>✅ <b>微信 + 支付宝 + 银行卡无限合并</b>：跨季度自动按订单号精准去重</li>
+        <li>✅ <b>深度诊断全解锁</b>：隐形连续包月雷达 + 拿铁因子 + 深夜消费生物钟</li>
+        <li>✅ <b>2x 超清无水印年度长图海报</b>：3 套高级主题 + 隐私脱敏一键晒图</li>
+        <li>✅ <b>标准多工作表 Excel (.xlsx) 导出</b> + 2027 攒钱预算规划表 + 自定义规则库</li>
+      </ul>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a id="upgrade-btn-mbd" href="#" target="_blank" rel="noopener" class="btn btn-rose" style="padding:12px;font-size:15px">
+          ⚡ 立即前往面包多获取（微信/支付宝自动发货）
+        </a>
+        <a id="upgrade-btn-afd" href="#" target="_blank" rel="noopener" class="btn btn-accent hidden" style="padding:11px;font-size:14.5px">
+          💜 前往爱发电支持并自动领取
+        </a>
+        <div id="upgrade-xianyu-hint" style="font-size:12.5px;color:var(--ink-muted);padding-top:4px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bl-toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+window.__BILLLENS_PURCHASE_CONFIG__ = {"priceNow":"9.9","priceOld":"19.9","mianbaoduoUrl":"https://mbd.pub/o/bread/REPLACE_WITH_YOUR_PRODUCT_ID","afdianUrl":"","xianyuHint":"也可在闲鱼搜索「账镜2026」拍下自动发货"};
+  </script>
+  <script>
+/* === xlsx-engine.js === */
+/* ==========================================================================
+   BillLens 2026 — Zero-Dependency Pure-JS XLSX / CSV / ZIP Engine
+   100% Offline: Reads WeChat XLSX/CSV, Alipay GBK/UTF-8 CSV/XLSX, and exports
+   clean standard .xlsx (OOXML) & UTF-8-BOM .csv files with zero CDN calls.
+   ========================================================================== */
+
+(function (global) {
+  'use strict';
+
+  
+
+  // --- Minimal Pure-JS RFC1951 Raw Inflate Fallback (for browsers without DecompressionStream) ---
+  function inflateRawFallback(data) {
+    let pos = 0;
+    let bitBuf = 0;
+    let bitCnt = 0;
+    const out = [];
+
+    function bits(n) {
+      while (bitCnt < n) {
+        if (pos >= data.length) throw new Error('Unexpected EOF in deflate stream');
+        bitBuf |= data[pos++] << bitCnt;
+        bitCnt += 8;
+      }
+      const val = bitBuf & ((1 << n) - 1);
+      bitBuf >>>= n;
+      bitCnt -= n;
+      return val;
+    }
+
+    function buildTree(lengths) {
+      const maxLen = Math.max(0, ...lengths);
+      const count = new Int32Array(maxLen + 1);
+      for (const l of lengths) if (l > 0) count[l]++;
+      const nextCode = new Int32Array(maxLen + 1);
+      let code = 0;
+      for (let i = 1; i <= maxLen; i++) {
+        code = (code + count[i - 1]) << 1;
+        nextCode[i] = code;
+      }
+      const map = new Map();
+      for (let sym = 0; sym < lengths.length; sym++) {
+        const len = lengths[sym];
+        if (len > 0) {
+          map.set((len << 16) | nextCode[len]++, sym);
+        }
+      }
+      return { map, maxLen };
+    }
+
+    function decodeSym(tree) {
+      let code = 0;
+      for (let len = 1; len <= tree.maxLen; len++) {
+        code = (code << 1) | bits(1);
+        const sym = tree.map.get((len << 16) | code);
+        if (sym !== undefined) return sym;
+      }
+      throw new Error('Invalid Huffman code');
+    }
+
+    const fixedLitLengths = new Array(288);
+    for (let i = 0; i <= 143; i++) fixedLitLengths[i] = 8;
+    for (let i = 144; i <= 255; i++) fixedLitLengths[i] = 9;
+    for (let i = 256; i <= 279; i++) fixedLitLengths[i] = 7;
+    for (let i = 280; i <= 287; i++) fixedLitLengths[i] = 8;
+    const fixedLitTree = buildTree(fixedLitLengths);
+    const fixedDistTree = buildTree(new Array(32).fill(5));
+
+    const lenBase = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+    const lenExtra = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+    const distBase = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+    const distExtra = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+    const clOrder = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+
+    let bfinal = 0;
+    while (!bfinal) {
+      bfinal = bits(1);
+      const btype = bits(2);
+      if (btype === 0) {
+        bitBuf = 0; bitCnt = 0;
+        const len = data[pos] | (data[pos + 1] << 8);
+        pos += 4;
+        for (let i = 0; i < len; i++) out.push(data[pos++]);
+      } else if (btype === 1 || btype === 2) {
+        let litTree = fixedLitTree;
+        let distTree = fixedDistTree;
+        if (btype === 2) {
+          const hlit = bits(5) + 257;
+          const hdist = bits(5) + 1;
+          const hclen = bits(4) + 4;
+          const clLens = new Array(19).fill(0);
+          for (let i = 0; i < hclen; i++) clLens[clOrder[i]] = bits(3);
+          const clTree = buildTree(clLens);
+          const allLens = [];
+          while (allLens.length < hlit + hdist) {
+            const sym = decodeSym(clTree);
+            if (sym < 16) allLens.push(sym);
+            else if (sym === 16) {
+              const rep = bits(2) + 3;
+              const prev = allLens[allLens.length - 1] || 0;
+              for (let r = 0; r < rep; r++) allLens.push(prev);
+            } else if (sym === 17) {
+              const rep = bits(3) + 3;
+              for (let r = 0; r < rep; r++) allLens.push(0);
+            } else {
+              const rep = bits(7) + 11;
+              for (let r = 0; r < rep; r++) allLens.push(0);
+            }
+          }
+          litTree = buildTree(allLens.slice(0, hlit));
+          distTree = buildTree(allLens.slice(hlit));
+        }
+        while (true) {
+          const sym = decodeSym(litTree);
+          if (sym < 256) out.push(sym);
+          else if (sym === 256) break;
+          else {
+            const li = sym - 257;
+            const length = lenBase[li] + bits(lenExtra[li]);
+            const di = decodeSym(distTree);
+            const dist = distBase[di] + bits(distExtra[di]);
+            for (let i = 0; i < length; i++) {
+              out.push(out[out.length - dist]);
+            }
+          }
+        }
+      } else {
+        throw new Error('Invalid deflate block type');
+      }
+    }
+    return new Uint8Array(out);
+  }
+
+  async function inflateRaw(uint8) {
+    if (typeof DecompressionStream !== 'undefined') {
+      try {
+        const ds = new DecompressionStream('deflate-raw');
+        const writer = ds.writable.getWriter();
+        writer.write(uint8);
+        writer.close();
+        const reader = ds.readable.getReader();
+        const chunks = [];
+        let total = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          total += value.length;
+        }
+        const merged = new Uint8Array(total);
+        let offset = 0;
+        for (const c of chunks) {
+          merged.set(c, offset);
+          offset += c.length;
+        }
+        return merged;
+      } catch (_) {
+        // Fallback below
+      }
+    }
+    return inflateRawFallback(uint8);
+  }
+
+  // --- ZIP Reader (Central Directory based for maximum compatibility with Data Descriptors) ---
+  async function unzipFiles(arrayBuffer) {
+    const bytes = new Uint8Array(arrayBuffer);
+    const view = new DataView(arrayBuffer);
+    // Find End of Central Directory signature 0x06054b50
+    let eocdOffset = -1;
+    for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+      if (view.getUint32(i, true) === 0x06054b50) {
+        eocdOffset = i;
+        break;
+      }
+    }
+    if (eocdOffset === -1) {
+      throw new Error('不是有效的 XLSX/ZIP 文件（找不到 ZIP 目录尾）');
+    }
+
+    const totalEntries = view.getUint16(eocdOffset + 10, true);
+    const cdOffset = view.getUint32(eocdOffset + 16, true);
+    const td = new TextDecoder('utf-8');
+    const files = new Map();
+
+    let ptr = cdOffset;
+    for (let i = 0; i < totalEntries; i++) {
+      if (view.getUint32(ptr, true) !== 0x02014b50) break;
+      const compressionMethod = view.getUint16(ptr + 10, true);
+      const compSize = view.getUint32(ptr + 20, true);
+      const nameLen = view.getUint16(ptr + 28, true);
+      const extraLen = view.getUint16(ptr + 30, true);
+      const commentLen = view.getUint16(ptr + 32, true);
+      const localHeaderOffset = view.getUint32(ptr + 42, true);
+
+      const fileName = td.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+      ptr += 46 + nameLen + extraLen + commentLen;
+
+      // Read local file header to find exact data offset
+      if (view.getUint32(localHeaderOffset, true) !== 0x04034b50) continue;
+      const lNameLen = view.getUint16(localHeaderOffset + 26, true);
+      const lExtraLen = view.getUint16(localHeaderOffset + 28, true);
+      const dataStart = localHeaderOffset + 30 + lNameLen + lExtraLen;
+      const compBytes = bytes.subarray(dataStart, dataStart + compSize);
+
+      if (fileName.endsWith('/')) continue;
+      if (compressionMethod === 0) {
+        files.set(fileName, compBytes);
+      } else if (compressionMethod === 8) {
+        files.set(fileName, await inflateRaw(compBytes));
+      }
+    }
+    return files;
+  }
+
+  // --- XML Helpers (Works in both Browser DOMParser and Node.js regex fallback for tests) ---
+  function decodeXmlEntities(str) {
+    if (!str) return '';
+    return str
+      .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+      .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&apos;/g, "'")
+      .replace(/&amp;/g, '&');
+  }
+
+  function escapeXml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+
+  function colLetterToIndex(ref) {
+    const match = /^([A-Z]+)/i.exec(ref || '');
+    if (!match) return -1;
+    const letters = match[1].toUpperCase();
+    let idx = 0;
+    for (let i = 0; i < letters.length; i++) {
+      idx = idx * 26 + (letters.charCodeAt(i) - 64);
+    }
+    return idx - 1;
+  }
+
+  function colIndexToLetter(index) {
+    let n = index + 1;
+    let s = '';
+    while (n > 0) {
+      const mod = (n - 1) % 26;
+      s = String.fromCharCode(65 + mod) + s;
+      n = Math.floor((n - 1) / 26);
+    }
+    return s;
+  }
+
+  function excelSerialToDateString(serial) {
+    const num = Number(serial);
+    if (!Number.isFinite(num) || num < 20000 || num > 80000) return String(serial);
+    // Excel epoch: 1899-12-30 UTC (accounts for Lotus 1-2-3 1900 leap year bug)
+    const utcMs = Math.round((num - 25569) * 86400 * 1000);
+    const d = new Date(utcMs);
+    if (isNaN(d.getTime())) return String(serial);
+    const pad = (x) => String(x).padStart(2, '0');
+    return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;
+  }
+
+  function parseSharedStrings(xmlText) {
+    const strings = [];
+    if (!xmlText) return strings;
+    const siRegex = /<si\b[^>]*>([\s\S]*?)<\/si>/g;
+    let m;
+    while ((m = siRegex.exec(xmlText)) !== null) {
+      const siBody = m[1];
+      let text = '';
+      const tRegex = /<t\b[^>]*>([\s\S]*?)<\/t>/g;
+      let tm;
+      while ((tm = tRegex.exec(siBody)) !== null) {
+        text += decodeXmlEntities(tm[1]);
+      }
+      strings.push(text);
+    }
+    return strings;
+  }
+
+  function parseDateStyleIndices(stylesXml) {
+    const dateStyles = new Set();
+    if (!stylesXml) return dateStyles;
+    const customDateFmtIds = new Set([14, 15, 16, 17, 18, 19, 20, 21, 22, 45, 46, 47]);
+    const numFmtRegex = /<numFmt\b[^>]*numFmtId="(\d+)"[^>]*formatCode="([^"]+)"/g;
+    let m;
+    while ((m = numFmtRegex.exec(stylesXml)) !== null) {
+      const id = parseInt(m[1], 10);
+      const code = m[2].toLowerCase();
+      if (/[ymdhs]/.test(code) && !/\[red\]/.test(code)) {
+        customDateFmtIds.add(id);
+      }
+    }
+    const cellXfsMatch = /<cellXfs\b[^>]*>([\s\S]*?)<\/cellXfs>/.exec(stylesXml);
+    if (cellXfsMatch) {
+      const xfRegex = /<xf\b([^>]*?)\/?>/g;
+      let idx = 0;
+      let xm;
+      while ((xm = xfRegex.exec(cellXfsMatch[1])) !== null) {
+        const attrs = xm[1];
+        const fmtMatch = /numFmtId="(\d+)"/.exec(attrs);
+        if (fmtMatch && customDateFmtIds.has(parseInt(fmtMatch[1], 10))) {
+          dateStyles.add(idx);
+        }
+        idx++;
+      }
+    }
+    return dateStyles;
+  }
+
+  function findFirstSheetPath(files, td) {
+    const wbBytes = files.get('xl/workbook.xml');
+    const relsBytes = files.get('xl/_rels/workbook.xml.rels');
+    if (wbBytes && relsBytes) {
+      const wbXml = td.decode(wbBytes);
+      const relsXml = td.decode(relsBytes);
+      const sheetMatch = /<sheet\b[^>]*r:id="([^"]+)"/.exec(wbXml);
+      if (sheetMatch) {
+        const rId = sheetMatch[1];
+        const relRegex = new RegExp(`<Relationship\\b[^>]*Id="${rId}"[^>]*Target="([^"]+)"`);
+        const relMatch = relRegex.exec(relsXml);
+        if (relMatch) {
+          let target = relMatch[1].replace(/^\/+/, '');
+          if (!target.startsWith('xl/')) target = 'xl/' + target;
+          if (files.has(target)) return target;
+        }
+      }
+    }
+    for (const key of files.keys()) {
+      if (/^xl\/worksheets\/sheet\d*\.xml$/i.test(key)) return key;
+    }
+    return null;
+  }
+
+  async function readXlsxRows(arrayBuffer) {
+    const files = await unzipFiles(arrayBuffer);
+    const td = new TextDecoder('utf-8');
+    const sheetPath = findFirstSheetPath(files, td);
+    if (!sheetPath) throw new Error('XLSX 文件中未找到工作表');
+
+    const ssBytes = files.get('xl/sharedStrings.xml');
+    const sharedStrings = ssBytes ? parseSharedStrings(td.decode(ssBytes)) : [];
+    const stylesBytes = files.get('xl/styles.xml');
+    const dateStyles = stylesBytes ? parseDateStyleIndices(td.decode(stylesBytes)) : new Set();
+
+    const sheetXml = td.decode(files.get(sheetPath));
+    const rows = [];
+    const rowRegex = /<row\b[^>]*>([\s\S]*?)<\/row>/g;
+    let rm;
+    while ((rm = rowRegex.exec(sheetXml)) !== null) {
+      const rowBody = rm[1];
+      const rowValues = [];
+      let fallbackCol = 0;
+      const cellRegex = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+      let cm;
+      while ((cm = cellRegex.exec(rowBody)) !== null) {
+        const attrs = cm[1];
+        const inner = cm[2] || '';
+        const refMatch = /\br="([A-Z]+\d+)"/i.exec(attrs);
+        const colIdx = refMatch ? colLetterToIndex(refMatch[1]) : fallbackCol;
+        fallbackCol = colIdx + 1;
+
+        const typeMatch = /\bt="([^"]+)"/.exec(attrs);
+        const styleMatch = /\bs="(\d+)"/.exec(attrs);
+        const cellType = typeMatch ? typeMatch[1] : '';
+        const styleIdx = styleMatch ? parseInt(styleMatch[1], 10) : -1;
+
+        let value = '';
+        if (cellType === 'inlineStr') {
+          const tRegex = /<t\b[^>]*>([\s\S]*?)<\/t>/g;
+          let tm;
+          while ((tm = tRegex.exec(inner)) !== null) value += decodeXmlEntities(tm[1]);
+        } else {
+          const vMatch = /<v\b[^>]*>([\s\S]*?)<\/v>/.exec(inner);
+          const rawV = vMatch ? decodeXmlEntities(vMatch[1]) : '';
+          if (cellType === 's') {
+            const idx = parseInt(rawV, 10);
+            value = sharedStrings[idx] !== undefined ? sharedStrings[idx] : '';
+          } else if (cellType === 'str' || cellType === 'b' || cellType === 'e') {
+            value = rawV;
+          } else if (rawV !== '') {
+            if (styleIdx >= 0 && dateStyles.has(styleIdx)) {
+              value = excelSerialToDateString(rawV);
+            } else {
+              value = rawV;
+            }
+          }
+        }
+        while (rowValues.length < colIdx) rowValues.push('');
+        rowValues[colIdx] = String(value).trim();
+      }
+      if (rowValues.some((v) => v !== '')) {
+        rows.push(rowValues);
+      }
+    }
+    return rows;
+  }
+
+  // --- Smart Encoding + RFC4180 CSV Parser (UTF-8 / UTF-8 BOM / GB18030 / GBK) ---
+  function decodeTextSmart(arrayBuffer) {
+    const bytes = new Uint8Array(arrayBuffer);
+    // Check UTF-8 BOM
+    if (bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) {
+      return { text: new TextDecoder('utf-8').decode(bytes.subarray(3)), encoding: 'utf-8-bom' };
+    }
+    // Check UTF-16LE BOM
+    if (bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE) {
+      return { text: new TextDecoder('utf-16le').decode(bytes.subarray(2)), encoding: 'utf-16le' };
+    }
+    // Try strict UTF-8 first
+    try {
+      const utf8Text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      // Verify it's not mis-decoded GBK (valid UTF-8 with Chinese bill keywords or ASCII)
+      return { text: utf8Text, encoding: 'utf-8' };
+    } catch (_) {
+      // GB18030 is a superset of GBK and GB2312, supported natively in browsers & Node.js
+      try {
+        const gbkText = new TextDecoder('gb18030').decode(bytes);
+        return { text: gbkText, encoding: 'gb18030' };
+      } catch (_2) {
+        return { text: new TextDecoder('utf-8').decode(bytes), encoding: 'utf-8-fallback' };
+      }
+    }
+  }
+
+  function parseCsvRows(text) {
+    const rows = [];
+    let row = [];
+    let field = '';
+    let inQuotes = false;
+    const len = text.length;
+
+    for (let i = 0; i < len; i++) {
+      const ch = text[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (i + 1 < len && text[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          field += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ',') {
+          row.push(field.trim());
+          field = '';
+        } else if (ch === '\r') {
+          if (i + 1 < len && text[i + 1] === '\n') i++;
+          row.push(field.trim());
+          if (row.some((v) => v !== '')) rows.push(row);
+          row = [];
+          field = '';
+        } else if (ch === '\n') {
+          row.push(field.trim());
+          if (row.some((v) => v !== '')) rows.push(row);
+          row = [];
+          field = '';
+        } else {
+          field += ch;
+        }
+      }
+    }
+    if (field !== '' || row.length > 0) {
+      row.push(field.trim());
+      if (row.some((v) => v !== '')) rows.push(row);
+    }
+    return rows;
+  }
+
+  
+
+  async function readTabularFile(fileName, arrayBuffer) {
+    const lower = (fileName || '').toLowerCase();
+    const bytes = new Uint8Array(arrayBuffer);
+    const isZip = bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4B && bytes[2] === 0x03 && bytes[3] === 0x04;
+    if (lower.endsWith('.xlsx') || isZip) {
+      const rows = await readXlsxRows(arrayBuffer);
+      return { format: 'xlsx', encoding: 'xlsx', rows };
+    }
+    const { text, encoding } = decodeTextSmart(arrayBuffer);
+    const rows = parseCsvRows(text);
+    return { format: 'csv', encoding, rows };
+  }
+
+  global.BillLensIO = {
+    readTabularFile,
+    readXlsxRows,
+    parseCsvRows,
+    decodeTextSmart,
+    
+    unzipFiles
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
+/* === analyzer.js === */
+/* ==========================================================================
+   BillLens 2026 — Smart Bill Parser, Deduplicator, Categorizer & Insight Engine
+   Handles WeChat Pay (.xlsx/.csv), Alipay (GBK/UTF-8 .csv/.xlsx), and Generic
+   bank/custom CSV tables with automatic transfer/refund filtering & diagnostics.
+   ========================================================================== */
+
+(function (global) {
+  'use strict';
+
+  const CATEGORIES = [
+    { id: 'dining', name: '餐饮美食', icon: '🍜', color: '#F97316' },
+    { id: 'coffee', name: '奶茶咖啡', icon: '☕', color: '#D97706' },
+    { id: 'shopping', name: '购物消费', icon: '🛍️', color: '#EC4899' },
+    { id: 'transport', name: '交通出行', icon: '🚇', color: '#3B82F6' },
+    { id: 'housing', name: '居家生活', icon: '🏠', color: '#10B981' },
+    { id: 'digital', name: '数码订阅', icon: '⚡', color: '#6366F1' },
+    { id: 'entertainment', name: '休闲娱乐', icon: '🎬', color: '#8B5CF6' },
+    { id: 'health', name: '医疗健康', icon: '🩺', color: '#14B8A6' },
+    { id: 'learning', name: '学习成长', icon: '📚', color: '#0EA5E9' },
+    { id: 'social', name: '人情往来', icon: '🎁', color: '#F43F5E' },
+    { id: 'other', name: '其他支出', icon: '📦', color: '#64748B' }
+  ];
+
+  const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
+
+  const DEFAULT_RULES = [
+    {
+      categoryId: 'coffee',
+      keywords: [
+        '瑞幸', 'luckin', '星巴克', 'starbucks', '霸王茶姬', '喜茶', '奈雪', '蜜雪冰城',
+        '库迪', 'cotti', 'manner', 'seesaw', '茶百道', '古茗', '沪上阿姨', '一点点',
+        '茶颜悦色', 'coco都可', '益禾堂', '书亦', '茉酸奶', '咖啡', '奶茶', '茶饮', '饮品', '柠檬茶', 'm stand', 'tims'
+      ]
+    },
+    {
+      categoryId: 'dining',
+      keywords: [
+        '美团外卖', '饿了么', '美团', '肯德基', '麦当劳', '汉堡王', '必胜客', '萨莉亚',
+        '海底捞', '太二', '西贝', '费大厨', '老乡鸡', '乡村基', '大米先生', '沙县',
+        '兰州拉面', '便利蜂', '全家', '罗森', '7-eleven', '711', '盒马', '叮咚买菜',
+        '朴朴', '小象超市', '山姆', '永辉', '大润发', '沃尔玛', '超市', '菜市场',
+        '食堂', '餐厅', '饭店', '烧烤', '火锅', '麻辣烫', '拉面', '饺子', '面馆',
+        '米线', '包子', '早餐', '烘焙', '面包', '蛋糕', '水果', '百果园', '鲜丰水果',
+        '餐饮', '美食', '烤肉', '日料', '寿司', '炸鸡', '轻食', '沙拉', '小吃', '宵夜'
+      ]
+    },
+    {
+      categoryId: 'transport',
+      keywords: [
+        '滴滴', '高德打车', '花小猪', '曹操出行', 't3出行', '享道', '顺风车', '哈啰',
+        '美团单车', '青桔', '地铁', '公交', '乘车码', '交通卡', '羊城通', '一卡通',
+        '铁路12306', '12306', '中国铁路', '携程', '飞猪', '去哪儿', '同程', '航旅',
+        '中国国航', '南方航空', '东方航空', '春秋航空', '中石化', '中石油', '加油',
+        '特来电', '星星充电', '蔚来', '小鹏', '特斯拉', '充电', '高速', 'etc', '停车', '泊车', '打车', '出行'
+      ]
+    },
+    {
+      categoryId: 'digital',
+      keywords: [
+        'apple.com', 'app store', 'icloud', 'openai', 'chatgpt', 'claude', 'anthropic',
+        'cursor', 'github', 'google', 'microsoft', 'adobe', 'notion', 'netflix', 'spotify',
+        '腾讯视频', '爱奇艺', '优酷', '芒果tv', '哔哩哔哩', 'bilibili', '大会员',
+        '网易云音乐', 'qq音乐', '酷狗', '喜马拉雅', '得到', '微信读书', '知乎盐选',
+        '百度网盘', '阿里云盘', '夸克网盘', 'wps', '金山办公', '迅雷', '88vip', '京东plus',
+        '淘宝省钱卡', '美团神会员', '饿了么吃货卡', '自动续费', '连续包月', '订阅', '会员', '云服务器', '阿里云', '腾讯云', '域名'
+      ]
+    },
+    {
+      categoryId: 'housing',
+      keywords: [
+        '国家电网', '南方电网', '电费', '水费', '燃气', '煤气', '物业', '房租', '自如',
+        '链家', '贝壳', '我爱我家', '中国移动', '中国联通', '中国电信', '话费', '宽带',
+        '充话费', '宜家', 'ikea', '名创优品', '无印良品', 'muji', '家政', '保洁', '丰巢', '菜鸟', '顺丰', '快递', '干洗', '理发', '美发'
+      ]
+    },
+    {
+      categoryId: 'shopping',
+      keywords: [
+        '淘宝', '天猫', '京东', '拼多多', '唯品会', '得物', '抖音电商', '小红书电商',
+        '优衣库', 'zara', 'hm', '耐克', 'nike', '阿迪达斯', 'adidas', '迪卡侬', 'lululemon',
+        '始祖鸟', '波司登', '安踏', '李宁', '苹果官方', '华为商城', '小米商城', '屈臣氏',
+        '丝芙兰', '美妆', '护肤', '服饰', '鞋', '日用百货', '购物', '商贸', '旗舰店', '专卖店', '百货'
+      ]
+    },
+    {
+      categoryId: 'entertainment',
+      keywords: [
+        '猫眼', '淘票票', '万达影城', '电影', '影院', 'steam', 'playstation', 'nintendo',
+        '任天堂', '暴雪', '腾讯游戏', '米哈游', '网易游戏', '王者荣耀', '和平精英', '原神',
+        '大麦', '演出', '演唱会', '音乐节', '话剧', '密室', '剧本杀', 'ktv', '酒吧',
+        '桌游', '网吧', '游乐场', '迪士尼', '环球影城', '酒店', '民宿', '亚朵', '全季', '汉庭', '华住', '旅游', '景点', '门票'
+      ]
+    },
+    {
+      categoryId: 'health',
+      keywords: [
+        '医院', '门诊', '挂号', '诊所', '体检', '美年大健康', '爱康国宾', '牙科', '口腔',
+        '药房', '药店', '大参林', '老百姓大药房', '益丰', '海王星辰', '叮当快药', '阿里健康',
+        '京东健康', '医保', '健身', 'keep', '乐刻', '超级猩猩', '游泳', '羽毛球', '瑜伽', '普拉提', '医疗', '药品'
+      ]
+    },
+    {
+      categoryId: 'learning',
+      keywords: [
+        '当当', '京东图书', '多抓鱼', '书店', '西西弗', '诚品', '新华书店', '极客时间',
+        '慕课', 'coursera', 'udemy', '多邻国', '扇贝', '百词斩', '流利说', '新东方',
+        '粉笔', '中公', '考试', '报名费', '学费', '培训', '课程', '电子书', '文具', '打印', '复印'
+      ]
+    },
+    {
+      categoryId: 'social',
+      keywords: [
+        '微信红包', '红包', '转账', '礼金', '随礼', '鲜花', '花店', '蛋糕礼盒', '礼物', '发红包', '群收款', 'aa收款', '亲属卡', '亲情卡'
+      ]
+    }
+  ];
+
+  // Keywords indicating internal fund movement (NOT real consumption or income)
+  const TRANSFER_KEYWORDS = [
+    '零钱提现', '零钱充值', '零钱通', '余额宝', '理财通', '基金', '股票', '债券', '黄金',
+    '信用卡还款', '花呗主动还款', '花呗自动还款', '花呗还款', '白条还款', '借呗', '微粒贷',
+    '还信用卡', '银行卡转入', '提现到银行卡', '账户充值', '蚂蚁财富', '招财宝', '余利宝',
+    '定期理财', '转入零钱通', '转出到零钱', '充值-普通充值', '自动转入', '收益发放'
+  ];
+
+  const CLOSED_STATUS_KEYWORDS = [
+    '交易关闭', '已关闭', '已全额退款', '全额退款', '支付失败', '已撤销', '等待付款', '未支付', '已取消'
+  ];
+
+  const REFUND_KEYWORDS = ['退款', '退货', '售后退回'];
+
+  function cleanStr(v) {
+    return String(v == null ? '' : v).replace(/^[\t\uFEFF`']+/, '').trim();
+  }
+
+  function parseAmount(raw) {
+    if (typeof raw === 'number') return Math.abs(raw);
+    const cleaned = String(raw == null ? '' : raw)
+      .replace(/[¥￥$,，\s元RMB]/gi, '')
+      .replace(/[^\d.-]/g, '');
+    const num = parseFloat(cleaned);
+    return Number.isFinite(num) ? Math.abs(num) : 0;
+  }
+
+  function parseDateTime(raw) {
+    const s = cleanStr(raw);
+    if (!s) return null;
+    // Match YYYY-MM-DD HH:mm:ss or YYYY/MM/DD HH:mm or YYYY.MM.DD
+    const m = /(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})[日\sT]*(\d{1,2})?:?(\d{1,2})?:?(\d{1,2})?/.exec(s);
+    if (m) {
+      const year = parseInt(m[1], 10);
+      const month = parseInt(m[2], 10);
+      const day = parseInt(m[3], 10);
+      const hour = m[4] ? parseInt(m[4], 10) : 12;
+      const min = m[5] ? parseInt(m[5], 10) : 0;
+      const sec = m[6] ? parseInt(m[6], 10) : 0;
+      if (year >= 2000 && year <= 2099 && month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+        const pad = (x) => String(x).padStart(2, '0');
+        return {
+          year,
+          month,
+          day,
+          hour,
+          min,
+          sec,
+          dateStr: `${year}-${pad(month)}-${pad(day)}`,
+          monthKey: `${year}-${pad(month)}`,
+          iso: `${year}-${pad(month)}-${pad(day)} ${pad(hour)}:${pad(min)}:${pad(sec)}`,
+          timestamp: new Date(year, month - 1, day, hour, min, sec).getTime(),
+          dayOfWeek: new Date(year, month - 1, day).getDay() // 0=Sun..6=Sat
+        };
+      }
+    }
+    return null;
+  }
+
+  function detectHeaderAndSource(rows, fileName) {
+    const lowerName = (fileName || '').toLowerCase();
+    for (let i = 0; i < Math.min(rows.length, 45); i++) {
+      const row = rows[i].map(cleanStr);
+      const joined = row.join('|');
+      // WeChat Personal Bill signature
+      if (
+        (joined.includes('交易时间') && joined.includes('交易类型') && joined.includes('交易对方') && joined.includes('金额')) ||
+        (joined.includes('交易时间') && joined.includes('微信订单号') && joined.includes('总金额'))
+      ) {
+        return { source: 'wechat', headerRowIdx: i, headers: row };
+      }
+      // Alipay Personal Bill signature (new & legacy)
+      if (
+        (joined.includes('交易时间') && (joined.includes('商品说明') || joined.includes('交易分类')) && joined.includes('金额')) ||
+        (joined.includes('交易创建时间') && joined.includes('交易对方') && joined.includes('金额'))
+      ) {
+        return { source: 'alipay', headerRowIdx: i, headers: row };
+      }
+    }
+    // Check if any early row looks like a generic header
+    for (let i = 0; i < Math.min(rows.length, 20); i++) {
+      const row = rows[i].map(cleanStr);
+      const nonEmpty = row.filter(Boolean);
+      if (nonEmpty.length >= 3) {
+        const joined = nonEmpty.join('|').toLowerCase();
+        if (/(时间|日期|date|time)/.test(joined) && /(金额|amount|支出|收入|元)/.test(joined)) {
+          const guessed = lowerName.includes('微信') || lowerName.includes('wechat')
+            ? 'wechat'
+            : (lowerName.includes('支付宝') || lowerName.includes('alipay') ? 'alipay' : 'generic');
+          return { source: guessed, headerRowIdx: i, headers: row };
+        }
+      }
+    }
+    return { source: 'unknown', headerRowIdx: 0, headers: rows[0] ? rows[0].map(cleanStr) : [] };
+  }
+
+  function findColIndex(headers, candidates) {
+    for (const cand of candidates) {
+      const idx = headers.findIndex((h) => h === cand);
+      if (idx !== -1) return idx;
+    }
+    for (const cand of candidates) {
+      const idx = headers.findIndex((h) => h.includes(cand));
+      if (idx !== -1) return idx;
+    }
+    return -1;
+  }
+
+  function categorizeTransaction(tx, customRules) {
+    const haystack = `${tx.merchant} ${tx.product} ${tx.rawCategory} ${tx.remark}`.toLowerCase();
+    // 1. User custom rules take top priority
+    if (customRules && customRules.length) {
+      for (const rule of customRules) {
+        const kws = Array.isArray(rule.keywords)
+          ? rule.keywords
+          : String(rule.keywords || '').split(/[,，、\s]+/).filter(Boolean);
+        for (const kw of kws) {
+          if (kw && haystack.includes(kw.toLowerCase())) {
+            return rule.categoryId;
+          }
+        }
+      }
+    }
+    // 2. Built-in curated rules
+    for (const rule of DEFAULT_RULES) {
+      for (const kw of rule.keywords) {
+        if (haystack.includes(kw.toLowerCase())) {
+          return rule.categoryId;
+        }
+      }
+    }
+    // 3. Fallback to Alipay's own 交易分类 if present
+    const rc = (tx.rawCategory || '').toLowerCase();
+    if (rc.includes('餐饮') || rc.includes('美食')) return 'dining';
+    if (rc.includes('交通') || rc.includes('出行')) return 'transport';
+    if (rc.includes('日用') || rc.includes('服饰') || rc.includes('数码') || rc.includes('购物') || rc.includes('美容')) return 'shopping';
+    if (rc.includes('住房') || rc.includes('缴费') || rc.includes('通讯') || rc.includes('居家')) return 'housing';
+    if (rc.includes('娱乐') || rc.includes('运动') || rc.includes('旅行') || rc.includes('酒店')) return 'entertainment';
+    if (rc.includes('医疗') || rc.includes('健康')) return 'health';
+    if (rc.includes('文化') || rc.includes('教育') || rc.includes('图书')) return 'learning';
+    if (rc.includes('红包') || rc.includes('转账') || rc.includes('亲友')) return 'social';
+    return 'other';
+  }
+
+  function detectSpecialFlags(tx) {
+    const text = `${tx.merchant} ${tx.product} ${tx.rawCategory} ${tx.status} ${tx.remark}`;
+    const statusText = tx.status || '';
+    const isClosed = CLOSED_STATUS_KEYWORDS.some((kw) => statusText.includes(kw));
+    const isRefund = REFUND_KEYWORDS.some((kw) => statusText.includes(kw) || tx.rawCategory.includes(kw) || tx.product.includes('退款'));
+    const isTransfer =
+      tx.direction === 'neutral' ||
+      TRANSFER_KEYWORDS.some((kw) => text.includes(kw)) ||
+      (tx.rawCategory.includes('投资理财') || tx.rawCategory.includes('信用借还') || tx.rawCategory.includes('账户存取') || tx.rawCategory.includes('充值缴费-提现'));
+
+    return { isClosed, isRefund, isTransfer };
+  }
+
+  function normalizeDirection(rawDir, rawAmountStr, rawCategory, product) {
+    const d = cleanStr(rawDir);
+    if (d === '支出' || d.includes('支出') || d.toLowerCase() === 'expense' || d.toLowerCase() === 'out') return 'expense';
+    if (d === '收入' || d.includes('收入') || d.toLowerCase() === 'income' || d.toLowerCase() === 'in') return 'income';
+    if (d === '/' || d.includes('不计') || d.includes('不与收支') || d.includes('中性') || d === '其他') return 'neutral';
+    // Fallback on signed amount
+    const s = cleanStr(rawAmountStr);
+    if (s.startsWith('-')) return 'expense';
+    if (s.startsWith('+')) return 'income';
+    if ((rawCategory + product).includes('收入') || (rawCategory + product).includes('工资')) return 'income';
+    return 'expense';
+  }
+
+  function parseRowsWithMapping(rows, config, customRules) {
+    const { source, headerRowIdx, mapping, fileName } = config;
+    const txs = [];
+    for (let i = headerRowIdx + 1; i < rows.length; i++) {
+      const r = rows[i];
+      if (!r || !r.length) continue;
+      const getVal = (idx) => (idx >= 0 && idx < r.length ? cleanStr(r[idx]) : '');
+
+      const timeRaw = getVal(mapping.time);
+      const dt = parseDateTime(timeRaw);
+      if (!dt) continue; // Skip summary/footer lines automatically
+
+      const amountRaw = getVal(mapping.amount);
+      const amount = parseAmount(amountRaw);
+      if (amount <= 0) continue;
+
+      const merchant = getVal(mapping.merchant) || getVal(mapping.product) || '未知商户';
+      const product = getVal(mapping.product) || '';
+      const rawCategory = getVal(mapping.category) || '';
+      const rawDir = getVal(mapping.direction) || '';
+      const payMethod = getVal(mapping.payMethod) || '';
+      const status = getVal(mapping.status) || '支付成功';
+      const orderId = getVal(mapping.orderId) || '';
+      const remark = getVal(mapping.remark) || '';
+
+      const direction = normalizeDirection(rawDir, amountRaw, rawCategory, product);
+      const dedupeKey = orderId
+        ? `${source}:${orderId}`
+        : `${source}:${dt.iso}:${amount.toFixed(2)}:${merchant}:${direction}`;
+
+      const tx = {
+        id: dedupeKey,
+        orderId,
+        source, // 'wechat' | 'alipay' | 'custom'
+        sourceFile: fileName || '',
+        ...dt,
+        merchant,
+        product,
+        rawCategory,
+        direction, // 'expense' | 'income' | 'neutral'
+        amount,
+        payMethod,
+        status,
+        remark,
+        excludedManually: false
+      };
+
+      const flags = detectSpecialFlags(tx);
+      tx.isClosed = flags.isClosed;
+      tx.isRefund = flags.isRefund;
+      tx.isTransfer = flags.isTransfer;
+      tx.categoryId = direction === 'income' ? 'income' : categorizeTransaction(tx, customRules);
+      txs.push(tx);
+    }
+    return txs;
+  }
+
+  function autoParseBillRows(rows, fileName, customRules) {
+    const det = detectHeaderAndSource(rows, fileName);
+    if (det.source === 'unknown') {
+      return { needsMapping: true, previewRows: rows.slice(0, 30), headers: det.headers, headerRowIdx: det.headerRowIdx };
+    }
+
+    const h = det.headers;
+    const mapping = {
+      time: findColIndex(h, ['交易时间', '交易创建时间', '付款时间', '记账时间', '时间', '日期']),
+      merchant: findColIndex(h, ['交易对方', '商户名称', '商户', '对方名称', '收款方']),
+      product: findColIndex(h, ['商品说明', '商品名称', '商品', '摘要', '交易说明']),
+      category: findColIndex(h, ['交易分类', '交易类型', '分类', '类型']),
+      direction: findColIndex(h, ['收/支', '收支', '收支类型', '资金流向']),
+      amount: findColIndex(h, ['金额(元)', '金额（元）', '金额', '交易金额', '收支金额(元)', '应结订单金额']),
+      payMethod: findColIndex(h, ['支付方式', '收/付款方式', '付款方式', '账户']),
+      status: findColIndex(h, ['当前状态', '交易状态', '状态']),
+      orderId: findColIndex(h, ['交易单号', '交易订单号', '交易号', '微信订单号', '流水号']),
+      remark: findColIndex(h, ['备注', '附言'])
+    };
+
+    if (mapping.time === -1 || mapping.amount === -1) {
+      return { needsMapping: true, previewRows: rows.slice(0, 30), headers: h, headerRowIdx: det.headerRowIdx };
+    }
+
+    const sourceTag = det.source === 'generic' ? 'custom' : det.source;
+    const transactions = parseRowsWithMapping(
+      rows,
+      { source: sourceTag, headerRowIdx: det.headerRowIdx, mapping, fileName },
+      customRules
+    );
+
+    return {
+      needsMapping: false,
+      source: sourceTag,
+      headerRowIdx: det.headerRowIdx,
+      transactions
+    };
+  }
+
+  function mergeAndDeduplicate(existingTxs, incomingTxs) {
+    const seen = new Map();
+    for (const tx of existingTxs) seen.set(tx.id, tx);
+    let added = 0;
+    let duplicates = 0;
+    for (const tx of incomingTxs) {
+      if (seen.has(tx.id)) {
+        duplicates++;
+      } else {
+        seen.set(tx.id, tx);
+        added++;
+      }
+    }
+    const merged = Array.from(seen.values()).sort((a, b) => b.timestamp - a.timestamp);
+    return { merged, added, duplicates };
+  }
+
+  // --- Full Analytics & Deep Diagnostics Engine ---
+  function computeAnalytics(allTxs, options) {
+    const opts = Object.assign({
+      year: 'all',
+      month: 'all',
+      source: 'all',
+      excludeTransfers: true,
+      excludeClosedAndRefunds: true
+    }, options || {});
+
+    let excludedTransferCount = 0;
+    let excludedClosedCount = 0;
+
+    const filtered = allTxs.filter((tx) => {
+      if (tx.excludedManually) return false;
+      if (opts.year !== 'all' && String(tx.year) !== String(opts.year)) return false;
+      if (opts.month !== 'all' && tx.monthKey !== opts.month) return false;
+      if (opts.source !== 'all' && tx.source !== opts.source) return false;
+      if (opts.excludeClosedAndRefunds && (tx.isClosed || tx.isRefund)) {
+        excludedClosedCount++;
+        return false;
+      }
+      if (opts.excludeTransfers && tx.isTransfer) {
+        excludedTransferCount++;
+        return false;
+      }
+      return true;
+    });
+
+    const expenses = filtered.filter((t) => t.direction === 'expense');
+    const incomes = filtered.filter((t) => t.direction === 'income');
+
+    const totalExpense = expenses.reduce((s, t) => s + t.amount, 0);
+    const totalIncome = incomes.reduce((s, t) => s + t.amount, 0);
+    const netSavings = totalIncome - totalExpense;
+    const savingsRate = totalIncome > 0 ? (netSavings / totalIncome) * 100 : null;
+
+    // Active date span
+    const timestamps = filtered.map((t) => t.timestamp).sort((a, b) => a - b);
+    const spanDays = timestamps.length >= 2
+      ? Math.max(1, Math.round((timestamps[timestamps.length - 1] - timestamps[0]) / 86400000) + 1)
+      : (timestamps.length === 1 ? 1 : 0);
+    const dailyAvgExpense = spanDays > 0 ? totalExpense / spanDays : 0;
+
+    // Monthly breakdown
+    const monthMap = new Map();
+    for (const tx of filtered) {
+      if (!monthMap.has(tx.monthKey)) {
+        monthMap.set(tx.monthKey, { monthKey: tx.monthKey, expense: 0, income: 0, count: 0 });
+      }
+      const m = monthMap.get(tx.monthKey);
+      if (tx.direction === 'expense') { m.expense += tx.amount; m.count++; }
+      if (tx.direction === 'income') { m.income += tx.amount; }
+    }
+    const monthly = Array.from(monthMap.values()).sort((a, b) => a.monthKey.localeCompare(b.monthKey));
+    const activeMonths = Math.max(1, monthly.length);
+    const monthlyAvgExpense = totalExpense / activeMonths;
+
+    // Category breakdown
+    const catStatsMap = new Map();
+    for (const c of CATEGORIES) {
+      catStatsMap.set(c.id, { ...c, amount: 0, count: 0, percent: 0, monthlyAvg: 0 });
+    }
+    for (const tx of expenses) {
+      const entry = catStatsMap.get(tx.categoryId) || catStatsMap.get('other');
+      entry.amount += tx.amount;
+      entry.count += 1;
+    }
+    const categories = Array.from(catStatsMap.values())
+      .filter((c) => c.amount > 0)
+      .sort((a, b) => b.amount - a.amount)
+      .map((c) => ({
+        ...c,
+        percent: totalExpense > 0 ? (c.amount / totalExpense) * 100 : 0,
+        monthlyAvg: c.amount / activeMonths
+      }));
+
+    // Platform breakdown
+    const bySource = {
+      wechat: { label: '微信支付', amount: 0, count: 0 },
+      alipay: { label: '支付宝', amount: 0, count: 0 },
+      custom: { label: '其他/银行卡', amount: 0, count: 0 }
+    };
+    for (const tx of expenses) {
+      const bucket = bySource[tx.source] || bySource.custom;
+      bucket.amount += tx.amount;
+      bucket.count++;
+    }
+
+    // Merchant leaderboard
+    const merchantMap = new Map();
+    for (const tx of expenses) {
+      const key = tx.merchant || '未知商户';
+      if (!merchantMap.has(key)) {
+        merchantMap.set(key, { merchant: key, amount: 0, count: 0, categoryId: tx.categoryId, months: new Set(), amounts: [] });
+      }
+      const m = merchantMap.get(key);
+      m.amount += tx.amount;
+      m.count += 1;
+      m.months.add(tx.monthKey);
+      m.amounts.push(tx.amount);
+    }
+    const topMerchants = Array.from(merchantMap.values())
+      .sort((a, b) => b.amount - a.amount)
+      .slice(0, 12)
+      .map((m) => ({
+        merchant: m.merchant,
+        amount: m.amount,
+        count: m.count,
+        avg: m.amount / m.count,
+        categoryId: m.categoryId
+      }));
+
+    // Daily map for 365-day heatmap
+    const dailyMap = {};
+    for (const tx of expenses) {
+      if (!dailyMap[tx.dateStr]) {
+        dailyMap[tx.dateStr] = { amount: 0, count: 0, topMerchant: '', topAmount: 0 };
+      }
+      const d = dailyMap[tx.dateStr];
+      d.amount += tx.amount;
+      d.count += 1;
+      if (tx.amount > d.topAmount) {
+        d.topAmount = tx.amount;
+        d.topMerchant = tx.merchant;
+      }
+    }
+
+    // Largest single expenses (both raw and distinct merchant+amount for clean Top-N display)
+    const topExpenses = [...expenses].sort((a, b) => b.amount - a.amount).slice(0, 10);
+    const distinctBigMap = new Map();
+    for (const tx of [...expenses].sort((a, b) => b.amount - a.amount)) {
+      const k = `${tx.merchant}|${tx.amount.toFixed(2)}`;
+      if (!distinctBigMap.has(k)) {
+        distinctBigMap.set(k, { ...tx, repeatCount: 1 });
+      } else {
+        distinctBigMap.get(k).repeatCount += 1;
+      }
+    }
+    const topDistinctExpenses = Array.from(distinctBigMap.values()).slice(0, 8);
+
+    // --- Deep Insights (Pro) ---
+    // 1. Recurring Subscription Radar: focus on real recurring digital/telecom/membership auto-debits,
+    // excluding physical grocery/cinema/dining/rent false positives.
+    const subscriptions = [];
+    const subKw = /(vip|自动续费|连续包月|订阅|icloud|apple\.com|app store|chatgpt|claude|cursor|openai|网盘|音乐|视频|大会员|wps|88vip|京东plus|spotify|netflix|github|话费|宽带|会员费|云存储)/i;
+    const subExcludeKw = /(山姆|盒马|超市|商店|餐厅|火锅|外卖|烧烤|咖啡|奶茶|电影|影城|酒店|滴滴|打车|地铁|铁路|房租|公寓)/i;
+    for (const m of merchantMap.values()) {
+      const monthCnt = m.months.size;
+      if (monthCnt >= 2 && !subExcludeKw.test(m.merchant)) {
+        const avg = m.amount / m.count;
+        const maxDiff = Math.max(...m.amounts.map((a) => Math.abs(a - avg)));
+        const isExactFixed = avg > 0 && maxDiff <= 1.5;
+        const looksSub = subKw.test(m.merchant) || m.categoryId === 'digital';
+        const isPhysicalCat = ['dining', 'coffee', 'transport', 'shopping', 'entertainment', 'social'].includes(m.categoryId);
+        if ((looksSub && monthCnt >= 2 && avg <= 500) || (!isPhysicalCat && isExactFixed && monthCnt >= 3 && avg <= 200)) {
+          subscriptions.push({
+            merchant: m.merchant,
+            months: monthCnt,
+            count: m.count,
+            avgAmount: avg,
+            totalAmount: m.amount,
+            annualized: avg * 12
+          });
+        }
+      }
+    }
+    subscriptions.sort((a, b) => b.totalAmount - a.totalAmount);
+    const totalSubscriptionSpend = subscriptions.reduce((s, x) => s + x.totalAmount, 0);
+
+    // 2. Latte Factor (Coffee & Milk Tea)
+    const coffeeTxs = expenses.filter((t) => t.categoryId === 'coffee');
+    const latteTotal = coffeeTxs.reduce((s, t) => s + t.amount, 0);
+    const latteCount = coffeeTxs.length;
+
+    // 3. Night Owl & Weekend Spending + 24-Hour Rhythm
+    const hourlyAmounts = new Array(24).fill(0);
+    const hourlyCounts = new Array(24).fill(0);
+    let nightAmount = 0;
+    let nightCount = 0;
+    let weekendAmount = 0;
+    let weekdayAmount = 0;
+    const nightMerchants = new Map();
+
+    for (const tx of expenses) {
+      const h = Math.max(0, Math.min(23, tx.hour));
+      hourlyAmounts[h] += tx.amount;
+      hourlyCounts[h] += 1;
+      if (h >= 22 || h < 4) {
+        nightAmount += tx.amount;
+        nightCount += 1;
+        nightMerchants.set(tx.merchant, (nightMerchants.get(tx.merchant) || 0) + tx.amount);
+      }
+      if (tx.dayOfWeek === 0 || tx.dayOfWeek === 6) {
+        weekendAmount += tx.amount;
+      } else {
+        weekdayAmount += tx.amount;
+      }
+    }
+    const topNightMerchant = Array.from(nightMerchants.entries()).sort((a, b) => b[1] - a[1])[0] || null;
+    const peakHour = hourlyCounts.indexOf(Math.max(...hourlyCounts));
+
+    // 4. Annual Spending Persona (fun, shareable, accurate)
+    const topCat = categories[0] || { id: 'other', name: '其他支出', percent: 0 };
+    const persona = buildPersona({
+      topCat,
+      savingsRate,
+      latteCount,
+      latteTotal,
+      nightRatio: totalExpense > 0 ? nightAmount / totalExpense : 0,
+      subTotal: totalSubscriptionSpend,
+      totalExpense
+    });
+
+    // Peak spending month & quietest month
+    const peakMonth = monthly.length ? [...monthly].sort((a, b) => b.expense - a.expense)[0] : null;
+    const minMonth = monthly.length ? [...monthly].sort((a, b) => a.expense - b.expense)[0] : null;
+
+    // Available years & months from unfiltered data
+    const years = Array.from(new Set(allTxs.map((t) => t.year))).sort((a, b) => b - a);
+    const months = Array.from(new Set(allTxs.map((t) => t.monthKey))).sort();
+
+    return {
+      filtered,
+      expenses,
+      incomes,
+      excludedTransferCount,
+      excludedClosedCount,
+      totalExpense,
+      totalIncome,
+      netSavings,
+      savingsRate,
+      spanDays,
+      activeMonths,
+      dailyAvgExpense,
+      monthlyAvgExpense,
+      monthly,
+      categories,
+      bySource,
+      topMerchants,
+      dailyMap,
+      topExpenses,
+      topDistinctExpenses,
+      peakMonth,
+      minMonth,
+      years,
+      months,
+      insights: {
+        subscriptions,
+        totalSubscriptionSpend,
+        latteTotal,
+        latteCount,
+        latteAvg: latteCount > 0 ? latteTotal / latteCount : 0,
+        nightAmount,
+        nightCount,
+        nightRatio: totalExpense > 0 ? (nightAmount / totalExpense) * 100 : 0,
+        topNightMerchant,
+        weekendAmount,
+        weekdayAmount,
+        hourlyAmounts,
+        hourlyCounts,
+        peakHour,
+        persona
+      }
+    };
+  }
+
+  function buildPersona(m) {
+    if (m.savingsRate !== null && m.savingsRate >= 40) {
+      return {
+        title: '人间清醒 · 攒钱大师',
+        badge: '储蓄率超 40%',
+        summary: '消费极度克制且有规划，每一笔钱都花在刀刃上，2026 年的隐形赢家。'
+      };
+    }
+    if (m.latteCount >= 35) {
+      return {
+        title: '拿铁续命 · 液态黄金收藏家',
+        badge: `全年 ${m.latteCount} 杯饮品`,
+        summary: '血液里流淌着咖啡因与茶多酚，打工人的情绪稳定全靠每日一杯续命水。'
+      };
+    }
+    if (m.nightRatio >= 0.14) {
+      return {
+        title: '暗夜觅食 · 午夜下单哲学家',
+        badge: '深夜消费活跃',
+        summary: '白天努力搬砖，晚上十点后才真正开启报复性松弛，深夜外卖与网购是灵魂慰藉。'
+      };
+    }
+    if (m.subTotal >= 1200) {
+      return {
+        title: '效率极客 · 数字生态赞助商',
+        badge: '高频数字订阅',
+        summary: '愿意为好工具与好内容爽快买单，是互联网付费生态最硬核的支持者。'
+      };
+    }
+    if (m.topCat.id === 'dining') {
+      return {
+        title: '干饭至上 · 城市味蕾探测仪',
+        badge: `餐饮占 ${m.topCat.percent.toFixed(0)}%`,
+        summary: '世间万物唯美食不可辜负，赚钱的意义有一大半都转化成了热气腾腾的幸福感。'
+      };
+    }
+    if (m.topCat.id === 'shopping') {
+      return {
+        title: '悦己生活 · 拆快递快乐星人',
+        badge: `购物占 ${m.topCat.percent.toFixed(0)}%`,
+        summary: '热衷用好物点亮日常质感，每一次快递到站都是生活的小确幸。'
+      };
+    }
+    return {
+      title: '稳健生活 · 理性平衡派',
+      badge: '收支结构均衡',
+      summary: '在享受当下与规划未来之间找到了舒服的平衡点，消费有章法、生活有质感。'
+    };
+  }
+
+  // --- Rich, Realistic 2026 Demo Dataset (12 months, WeChat + Alipay + Transfers + Subscriptions) ---
+  function generateDemoTransactions() {
+    // Deterministic PRNG so screenshots and demos are always crisp & consistent
+    let seed = 20261130;
+    function rand() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    function pick(arr) { return arr[Math.floor(rand() * arr.length)]; }
+    function randRange(min, max) { return +(min + rand() * (max - min)).toFixed(2); }
+
+    const txs = [];
+    let seq = 100001;
+
+    function addTx({ month, day, hour, min, source, merchant, product, direction, amount, categoryId, isTransfer, isClosed, rawCategory, payMethod }) {
+      const pad = (x) => String(x).padStart(2, '0');
+      const m = Math.min(12, Math.max(1, month));
+      const maxDay = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+      const d = Math.min(maxDay, Math.max(1, day));
+      const hh = Math.min(23, Math.max(0, hour));
+      const mm = Math.min(59, Math.max(0, min));
+      const dateStr = `2026-${pad(m)}-${pad(d)}`;
+      const monthKey = `2026-${pad(m)}`;
+      const iso = `${dateStr} ${pad(hh)}:${pad(mm)}:18`;
+      const id = `${source}:DEMO2026${seq++}`;
+
+      const tx = {
+        id,
+        orderId: `DEMO2026${seq}`,
+        source,
+        sourceFile: source === 'wechat' ? '微信支付账单(2026演示).xlsx' : 'alipay_record_2026演示.csv',
+        year: 2026,
+        month: m,
+        day: d,
+        hour: hh,
+        min: mm,
+        sec: 18,
+        dateStr,
+        monthKey,
+        iso,
+        timestamp: new Date(2026, m - 1, d, hh, mm, 18).getTime(),
+        dayOfWeek: new Date(2026, m - 1, d).getDay(),
+        merchant,
+        product: product || merchant,
+        rawCategory: rawCategory || '',
+        direction,
+        amount: +amount.toFixed(2),
+        payMethod: payMethod || (source === 'wechat' ? '零钱' : '花呗'),
+        status: isClosed ? '交易关闭' : '支付成功',
+        remark: '',
+        isClosed: !!isClosed,
+        isRefund: false,
+        isTransfer: !!isTransfer,
+        excludedManually: false
+      };
+      tx.categoryId = direction === 'income' ? 'income' : (categoryId || categorizeTransaction(tx));
+      txs.push(tx);
+    }
+
+    const diningPool = [
+      ['美团外卖', '轻食鸡胸肉沙拉/午间套餐', 26, 48, 'wechat'],
+      ['饿了么', '猪脚饭+例汤', 22, 39, 'alipay'],
+      ['盒马鲜生', '生鲜果蔬牛奶日配', 58, 165, 'alipay'],
+      ['山姆会员商店', '瑞士卷烤鸡与家庭囤货', 210, 460, 'wechat'],
+      ['海底捞火锅', '周末朋友聚餐', 168, 320, 'wechat'],
+      ['老乡鸡', '葱油鸡工作餐', 28, 42, 'wechat'],
+      ['麦当劳', '板烧鸡腿堡套餐', 29, 49, 'wechat'],
+      ['全家FamilyMart', '早餐饭团与豆浆', 12, 24, 'alipay'],
+      ['太二酸菜鱼', '双人晚餐', 155, 228, 'wechat'],
+      ['烧烤大排档', '深夜炭火烤串', 78, 148, 'wechat']
+    ];
+    const coffeePool = [
+      ['瑞幸咖啡', '生椰拿铁（少冰）', 9.9, 16.9, 'wechat'],
+      ['霸王茶姬', '伯牙绝弦大杯', 18, 22, 'wechat'],
+      ['Manner Coffee', '桂花燕麦拿铁', 15, 25, 'alipay'],
+      ['喜茶', '多肉葡萄', 19, 28, 'wechat'],
+      ['星巴克', '美式咖啡大杯', 30, 38, 'alipay']
+    ];
+    const shoppingPool = [
+      ['淘宝天猫旗舰店', '换季衣物与日用品', 89, 399, 'alipay'],
+      ['京东自营', '家用小电器与收纳', 119, 489, 'wechat'],
+      ['优衣库', '基础款卫衣/T恤', 149, 299, 'wechat'],
+      ['拼多多百亿补贴', '抽纸洗衣液日用囤货', 39, 128, 'wechat'],
+      ['无印良品MUJI', '香薰与居家小物', 68, 189, 'alipay']
+    ];
+    const transportPool = [
+      ['滴滴出行', '加班打车快车', 24, 62, 'wechat'],
+      ['高德打车', '早高峰通勤打车', 19, 48, 'alipay'],
+      ['地铁乘车码', '日常轨道交通通勤', 5, 8, 'alipay'],
+      ['铁路12306', '高铁动车票', 128, 386, 'alipay']
+    ];
+
+    for (let month = 1; month <= 11; month++) {
+      // Monthly salary + occasional side hustle
+      addTx({
+        month, day: 10, hour: 10, min: 30, source: 'alipay',
+        merchant: '工资收入-科技公司', product: `${month}月税后薪资`,
+        direction: 'income', amount: month === 1 ? 26500 : 14800, payMethod: '招商银行储蓄卡'
+      });
+      if (month % 3 === 0) {
+        addTx({
+          month, day: 22, hour: 19, min: 15, source: 'wechat',
+          merchant: '面包多创作者结算', product: '副业数字工具分成',
+          direction: 'income', amount: randRange(420, 1180), payMethod: '零钱'
+        });
+      }
+
+      // Rent & Utilities
+      addTx({
+        month, day: 2, hour: 9, min: 20, source: 'alipay',
+        merchant: '自如公寓房租', product: `${month}月房租`,
+        direction: 'expense', amount: 3200, categoryId: 'housing'
+      });
+      addTx({
+        month, day: 12, hour: 14, min: 5, source: 'alipay',
+        merchant: '国家电网电费', product: '居民电费缴纳',
+        direction: 'expense', amount: randRange(95, 245), categoryId: 'housing'
+      });
+      addTx({
+        month, day: 5, hour: 11, min: 10, source: 'wechat',
+        merchant: '中国移动话费', product: '5G套餐自动充值',
+        direction: 'expense', amount: 79, categoryId: 'housing'
+      });
+
+      // Recurring Hidden Subscriptions (triggers Subscription Radar!)
+      addTx({ month, day: 3, hour: 8, min: 12, source: 'alipay', merchant: 'Apple.com/Bill iCloud+', product: '200GB云存储连续包月', direction: 'expense', amount: 21, categoryId: 'digital' });
+      addTx({ month, day: 8, hour: 6, min: 30, source: 'wechat', merchant: 'AI智能体连续包月订阅', product: '月度专业版会员', direction: 'expense', amount: 35, categoryId: 'digital' });
+      addTx({ month, day: 15, hour: 12, min: 0, source: 'wechat', merchant: '腾讯视频VIP自动续费', product: '超级影视连续包月', direction: 'expense', amount: 25, categoryId: 'digital' });
+      addTx({ month, day: 18, hour: 7, min: 45, source: 'alipay', merchant: '网易云音乐黑胶VIP', product: '黑胶会员连续包月', direction: 'expense', amount: 15, categoryId: 'digital' });
+      addTx({ month, day: 20, hour: 9, min: 5, source: 'alipay', merchant: '百度网盘超级会员', product: 'SVIP连续包月', direction: 'expense', amount: 25, categoryId: 'digital' });
+
+      // Transfers & Closed orders (to showcase Smart Noise Exclusion!)
+      addTx({ month, day: 11, hour: 10, min: 45, source: 'alipay', merchant: '余额宝', product: '自动转入余额宝', direction: 'neutral', amount: 4500, isTransfer: true, rawCategory: '投资理财' });
+      addTx({ month, day: 16, hour: 15, min: 20, source: 'wechat', merchant: '信用卡还款', product: '招行信用卡自动还款', direction: 'neutral', amount: 2800, isTransfer: true, rawCategory: '信用借还' });
+      if (month % 2 === 0) {
+        addTx({ month, day: 19, hour: 21, min: 10, source: 'alipay', merchant: '淘宝订单已取消', product: '未付款订单', direction: 'expense', amount: 299, isClosed: true });
+      }
+
+      // Dining (11-15/month, including late-night orders)
+      const diningCnt = 12 + Math.floor(rand() * 4);
+      for (let i = 0; i < diningCnt; i++) {
+        const [merch, prod, lo, hi, src] = pick(diningPool);
+        const isLate = merch.includes('烧烤') || rand() < 0.16;
+        addTx({
+          month,
+          day: 1 + Math.floor(rand() * 28),
+          hour: isLate ? pick([22, 23, 0, 1]) : pick([8, 12, 13, 18, 19, 20]),
+          min: Math.floor(rand() * 59),
+          source: src,
+          merchant: merch,
+          product: prod,
+          direction: 'expense',
+          amount: randRange(lo, hi),
+          categoryId: 'dining'
+        });
+      }
+
+      // Coffee & Milk Tea (4-6/month -> ~55 cups/yr)
+      const coffeeCnt = 4 + Math.floor(rand() * 3);
+      for (let i = 0; i < coffeeCnt; i++) {
+        const [merch, prod, lo, hi, src] = pick(coffeePool);
+        addTx({
+          month,
+          day: 1 + Math.floor(rand() * 28),
+          hour: pick([9, 10, 14, 15, 16]),
+          min: Math.floor(rand() * 59),
+          source: src,
+          merchant: merch,
+          product: prod,
+          direction: 'expense',
+          amount: randRange(lo, hi),
+          categoryId: 'coffee'
+        });
+      }
+
+      // Transport (5-8/month)
+      const transCnt = 5 + Math.floor(rand() * 4);
+      for (let i = 0; i < transCnt; i++) {
+        const [merch, prod, lo, hi, src] = pick(transportPool);
+        addTx({
+          month,
+          day: 1 + Math.floor(rand() * 28),
+          hour: pick([8, 9, 18, 21, 22]),
+          min: Math.floor(rand() * 59),
+          source: src,
+          merchant: merch,
+          product: prod,
+          direction: 'expense',
+          amount: randRange(lo, hi),
+          categoryId: 'transport'
+        });
+      }
+
+      // Shopping (2-4/month, spike in June 618 & Nov 11.11)
+      const shopCnt = (month === 6 || month === 11) ? 5 : (2 + Math.floor(rand() * 2));
+      for (let i = 0; i < shopCnt; i++) {
+        const [merch, prod, lo, hi, src] = pick(shoppingPool);
+        const mult = (month === 6 || month === 11) ? 1.65 : 1;
+        addTx({
+          month,
+          day: (month === 11 && i === 0) ? 11 : (1 + Math.floor(rand() * 28)),
+          hour: pick([12, 20, 21, 22, 23]),
+          min: Math.floor(rand() * 59),
+          source: src,
+          merchant: merch,
+          product: prod,
+          direction: 'expense',
+          amount: randRange(lo * mult, hi * mult),
+          categoryId: 'shopping'
+        });
+      }
+
+      // Occasional entertainment / health / learning / social
+      if (month % 2 === 1) {
+        addTx({ month, day: 14, hour: 20, min: 30, source: 'wechat', merchant: '猫眼电影', product: 'IMAX双人影票', direction: 'expense', amount: randRange(96, 148), categoryId: 'entertainment' });
+      }
+      if (month === 5 || month === 10) {
+        addTx({ month, day: 2, hour: 15, min: 40, source: 'alipay', merchant: '携程旅行酒店', product: '假期短途出游住宿', direction: 'expense', amount: randRange(880, 1580), categoryId: 'entertainment' });
+      }
+      if (month === 3 || month === 9) {
+        addTx({ month, day: 19, hour: 10, min: 15, source: 'wechat', merchant: '市人民医院门诊', product: '常规体检/配药', direction: 'expense', amount: randRange(165, 380), categoryId: 'health' });
+      }
+      if (month === 4 || month === 8) {
+        addTx({ month, day: 25, hour: 21, min: 40, source: 'alipay', merchant: '京东图书', product: '技术与经济类书籍', direction: 'expense', amount: randRange(118, 228), categoryId: 'learning' });
+      }
+      if (month === 2) {
+        addTx({ month, day: 17, hour: 20, min: 5, source: 'wechat', merchant: '微信红包-春节亲友', product: '新年压岁红包', direction: 'expense', amount: 1200, categoryId: 'social' });
+      }
+    }
+
+    // Highlight big ticket item in Oct (realistic!)
+    addTx({
+      month: 10, day: 18, hour: 20, min: 15, source: 'alipay',
+      merchant: '苹果官方旗舰店', product: 'AirPods Pro 耳机换新',
+      direction: 'expense', amount: 1799, categoryId: 'shopping'
+    });
+
+    return txs.sort((a, b) => b.timestamp - a.timestamp);
+  }
+
+  global.BillLensEngine = {
+    CATEGORIES,
+    CATEGORY_MAP,
+    DEFAULT_RULES,
+    autoParseBillRows,
+    parseRowsWithMapping,
+    mergeAndDeduplicate,
+    categorizeTransaction,
+    computeAnalytics,
+    generateDemoTransactions,
+    parseAmount,
+    parseDateTime
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
+/* === charts.js === */
+/* ==========================================================================
+   BillLens 2026 — Interactive SVG Charts & High-DPI Canvas Poster Studio
+   Zero external libraries. Renders crisp vector charts and 1080px+ annual
+   shareable reports for Xiaohongshu / WeChat Moments / V2EX.
+   ========================================================================== */
+
+(function (global) {
+  'use strict';
+
+  function fmtMoney(n, hide) {
+    if (hide) return '¥ ••••';
+    const val = Number(n || 0);
+    return '¥' + val.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function fmtCompact(n, hide) {
+    if (hide) return '¥•••';
+    const val = Number(n || 0);
+    if (Math.abs(val) >= 10000) return '¥' + (val / 10000).toFixed(2) + '万';
+    return '¥' + Math.round(val).toLocaleString('zh-CN');
+  }
+
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Shared floating tooltip helper
+  function getTooltip() {
+    let tip = document.getElementById('bl-chart-tooltip');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.id = 'bl-chart-tooltip';
+      tip.className = 'bl-tooltip';
+      document.body.appendChild(tip);
+    }
+    return tip;
+  }
+
+  function bindTooltips(container) {
+    const tip = getTooltip();
+    container.querySelectorAll('[data-tip]').forEach((el) => {
+      el.addEventListener('mouseenter', (e) => {
+        tip.innerHTML = el.getAttribute('data-tip');
+        tip.classList.add('visible');
+        positionTip(tip, e);
+      });
+      el.addEventListener('mousemove', (e) => positionTip(tip, e));
+      el.addEventListener('mouseleave', () => tip.classList.remove('visible'));
+    });
+  }
+
+  function positionTip(tip, e) {
+    const pad = 14;
+    const rect = tip.getBoundingClientRect();
+    let x = e.clientX + pad;
+    let y = e.clientY - rect.height - pad;
+    if (x + rect.width > window.innerWidth - 10) x = e.clientX - rect.width - pad;
+    if (y < 10) y = e.clientY + pad;
+    tip.style.transform = `translate(${Math.max(8, x)}px, ${Math.max(8, y)}px)`;
+  }
+
+  // --- 1. Monthly Trend Interactive Dual-Bar + Net Savings Line Chart ---
+  function renderMonthlyChart(container, monthly) {
+    if (!monthly || !monthly.length) {
+      container.innerHTML = '<div class="empty-chart">暂无月度数据</div>';
+      return;
+    }
+
+    const W = 720;
+    const H = 260;
+    const padL = 58, padR = 20, padT = 22, padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const maxVal = Math.max(
+      100,
+      ...monthly.map((m) => Math.max(m.expense, m.income))
+    );
+    const niceMax = Math.ceil(maxVal / 1000) * 1000 || Math.ceil(maxVal * 1.15);
+
+    const gridLines = [0, 0.25, 0.5, 0.75, 1].map((ratio) => {
+      const y = padT + plotH * (1 - ratio);
+      const val = niceMax * ratio;
+      const label = val >= 10000 ? (val / 10000).toFixed(1) + 'w' : (val >= 1000 ? (val / 1000).toFixed(0) + 'k' : Math.round(val));
+      return `
+        <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="chart-grid-line" />
+        <text x="${padL - 8}" y="${y + 4}" text-anchor="end" class="chart-axis-text">${label}</text>
+      `;
+    }).join('');
+
+    const step = plotW / monthly.length;
+    const barW = Math.min(20, Math.max(8, step * 0.28));
+    const gap = Math.min(5, barW * 0.25);
+
+    let barsHtml = '';
+    const expPoints = [];
+
+    monthly.forEach((m, idx) => {
+      const cx = padL + step * idx + step / 2;
+      const expH = (m.expense / niceMax) * plotH;
+      const incH = (m.income / niceMax) * plotH;
+      const expY = padT + plotH - expH;
+      const incY = padT + plotH - incH;
+      const net = m.income - m.expense;
+      const shortMonth = m.monthKey.slice(5).replace(/^0/, '') + '月';
+
+      expPoints.push([cx - gap / 2 - barW / 2 + barW / 2, expY]);
+
+      const tipHtml = escHtml(
+        `<div class="tip-title">${m.monthKey} 月度账单</div>` +
+        `<div class="tip-row"><span class="dot" style="background:#E11D48"></span>支出：<b>${fmtMoney(m.expense)}</b>（${m.count}笔）</div>` +
+        `<div class="tip-row"><span class="dot" style="background:#10B981"></span>收入：<b>${fmtMoney(m.income)}</b></div>` +
+        `<div class="tip-row">净结余：<b style="color:${net >= 0 ? '#34D399' : '#FB7185'}">${net >= 0 ? '+' : ''}${fmtMoney(net)}</b></div>`
+      );
+
+      barsHtml += `
+        <g class="chart-bar-group" data-tip="${tipHtml}">
+          <rect x="${cx - step / 2}" y="${padT}" width="${step}" height="${plotH}" fill="transparent" />
+          <rect x="${cx - barW - gap / 2}" y="${expY}" width="${barW}" height="${Math.max(2, expH)}" rx="4" fill="url(#gradExpense)" class="bar-rect" />
+          ${m.income > 0 ? `<rect x="${cx + gap / 2}" y="${incY}" width="${barW}" height="${Math.max(2, incH)}" rx="4" fill="url(#gradIncome)" class="bar-rect" />` : ''}
+          <text x="${cx}" y="${H - 10}" text-anchor="middle" class="chart-axis-text">${shortMonth}</text>
+        </g>
+      `;
+    });
+
+    const trendPath = expPoints.length > 1
+      ? 'M ' + expPoints.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L ')
+      : '';
+
+    container.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" class="bl-svg-chart" role="img" aria-label="月度收支趋势图">
+        <defs>
+          <linearGradient id="gradExpense" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F43F5E" />
+            <stop offset="100%" stop-color="#FB7185" stop-opacity="0.72" />
+          </linearGradient>
+          <linearGradient id="gradIncome" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#10B981" />
+            <stop offset="100%" stop-color="#34D399" stop-opacity="0.72" />
+          </linearGradient>
+        </defs>
+        ${gridLines}
+        ${barsHtml}
+        ${trendPath ? `<path d="${trendPath}" fill="none" stroke="#E11D48" stroke-width="2" stroke-dasharray="4 3" opacity="0.45" pointer-events="none"/>` : ''}
+      </svg>
+    `;
+    bindTooltips(container);
+  }
+
+  // --- 2. Interactive Category Donut Chart ---
+  function renderCategoryDonut(container, categories, totalExpense, onSelectCategory) {
+    if (!categories || !categories.length) {
+      container.innerHTML = '<div class="empty-chart">暂无支出分类数据</div>';
+      return;
+    }
+
+    const size = 216;
+    const cx = size / 2, cy = size / 2;
+    const R = 82, strokeW = 24;
+    const circ = 2 * Math.PI * R;
+    let offset = 0;
+
+    const slices = categories.map((cat) => {
+      const frac = totalExpense > 0 ? cat.amount / totalExpense : 0;
+      const dash = Math.max(0, frac * circ - 2.2);
+      const seg = `
+        <circle
+          cx="${cx}" cy="${cy}" r="${R}"
+          fill="none"
+          stroke="${cat.color}"
+          stroke-width="${strokeW}"
+          stroke-dasharray="${dash.toFixed(2)} ${(circ - dash).toFixed(2)}"
+          stroke-dashoffset="${(-offset).toFixed(2)}"
+          transform="rotate(-90 ${cx} ${cy})"
+          class="donut-slice"
+          data-cat="${cat.id}"
+          data-tip="${escHtml(`<div class='tip-title'>${cat.icon} ${cat.name}</div><div class='tip-row'>金额：<b>${fmtMoney(cat.amount)}</b>（${cat.percent.toFixed(1)}%）</div><div class='tip-row'>笔数：${cat.count} 笔 · 点击查看明细</div>`)}"
+        />
+      `;
+      offset += frac * circ;
+      return seg;
+    }).join('');
+
+    const legend = categories.slice(0, 8).map((cat) => `
+      <button type="button" class="cat-legend-item" data-cat="${cat.id}">
+        <span class="cat-dot" style="background:${cat.color}"></span>
+        <span class="cat-name">${cat.icon} ${cat.name}</span>
+        <span class="cat-pct">${cat.percent.toFixed(1)}%</span>
+        <span class="cat-amt">${fmtCompact(cat.amount)}</span>
+      </button>
+    `).join('');
+
+    container.innerHTML = `
+      <div class="donut-layout">
+        <div class="donut-svg-wrap">
+          <svg viewBox="0 0 ${size} ${size}" class="donut-svg">
+            <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" class="donut-track" stroke-width="${strokeW}" />
+            ${slices}
+          </svg>
+          <div class="donut-center">
+            <div class="donut-center-label">真实总支出</div>
+            <div class="donut-center-val">${fmtCompact(totalExpense)}</div>
+            <div class="donut-center-sub">${categories.length} 个消费类目</div>
+          </div>
+        </div>
+        <div class="cat-legend-list">${legend}</div>
+      </div>
+    `;
+    bindTooltips(container);
+    if (onSelectCategory) {
+      container.querySelectorAll('[data-cat]').forEach((el) => {
+        el.addEventListener('click', () => onSelectCategory(el.getAttribute('data-cat')));
+      });
+    }
+  }
+
+  // --- 3. 365-Day GitHub-Style Spending Heatmap Calendar ---
+  function renderHeatmap(container, dailyMap, targetYear) {
+    const year = targetYear || 2026;
+    const amounts = Object.entries(dailyMap)
+      .filter(([d]) => d.startsWith(String(year)))
+      .map(([, v]) => v.amount)
+      .filter((a) => a > 0)
+      .sort((a, b) => a - b);
+
+    const q = (p) => amounts.length ? amounts[Math.min(amounts.length - 1, Math.floor(amounts.length * p))] : 100;
+    const t1 = Math.max(20, q(0.25));
+    const t2 = Math.max(60, q(0.55));
+    const t3 = Math.max(150, q(0.80));
+    const t4 = Math.max(400, q(0.93));
+
+    function level(amt) {
+      if (!amt || amt <= 0) return 0;
+      if (amt <= t1) return 1;
+      if (amt <= t2) return 2;
+      if (amt <= t3) return 3;
+      if (amt <= t4) return 4;
+      return 5;
+    }
+
+    const startDate = new Date(year, 0, 1);
+    const endDate = new Date(year, 11, 31);
+    const startDow = startDate.getDay(); // 0=Sun
+
+    const cell = 11;
+    const gap = 3;
+    const step = cell + gap;
+    const padL = 28;
+    const padT = 20;
+
+    let cellsSvg = '';
+    let monthLabels = '';
+    let lastMonth = -1;
+
+    const cur = new Date(startDate);
+    let dayIdx = 0;
+    while (cur <= endDate) {
+      const col = Math.floor((dayIdx + startDow) / 7);
+      const row = cur.getDay();
+      const x = padL + col * step;
+      const y = padT + row * step;
+      const m = cur.getMonth();
+      if (m !== lastMonth && row <= 2) {
+        monthLabels += `<text x="${x}" y="12" class="heatmap-label">${m + 1}月</text>`;
+        lastMonth = m;
+      }
+      const pad = (n) => String(n).padStart(2, '0');
+      const key = `${cur.getFullYear()}-${pad(m + 1)}-${pad(cur.getDate())}`;
+      const info = dailyMap[key];
+      const amt = info ? info.amount : 0;
+      const lv = level(amt);
+      const tip = info
+        ? escHtml(`<div class="tip-title">${key}</div><div class="tip-row">当日支出：<b>${fmtMoney(info.amount)}</b>（${info.count} 笔）</div><div class="tip-row">最大单笔：${escHtml(info.topMerchant)}（${fmtMoney(info.topAmount)}）</div>`)
+        : escHtml(`<div class="tip-title">${key}</div><div class="tip-row">无消费记录 ✨ 零花费日</div>`);
+
+      cellsSvg += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2.5" class="hm-cell hm-l${lv}" data-tip="${tip}" />`;
+
+      cur.setDate(cur.getDate() + 1);
+      dayIdx++;
+    }
+
+    const totalCols = Math.ceil((dayIdx + startDow) / 7);
+    const W = padL + totalCols * step + 8;
+    const H = padT + 7 * step + 6;
+    const weekLabels = [['一', 1], ['三', 3], ['五', 5]].map(([lbl, r]) =>
+      `<text x="16" y="${padT + r * step + 9}" text-anchor="end" class="heatmap-label">${lbl}</text>`
+    ).join('');
+
+    const zeroDays = Math.max(0, dayIdx - amounts.length);
+
+    container.innerHTML = `
+      <div class="heatmap-scroll">
+        <svg viewBox="0 0 ${W} ${H}" class="heatmap-svg" style="min-width:${Math.min(760, W)}px">
+          ${monthLabels}
+          ${weekLabels}
+          ${cellsSvg}
+        </svg>
+      </div>
+      <div class="heatmap-footer">
+        <span class="muted-note">${year} 年共记录 <b>${amounts.length}</b> 个消费日 · <b>${zeroDays}</b> 个零消费日</span>
+        <div class="hm-legend">
+          <span>少</span>
+          <i class="hm-box hm-l0"></i><i class="hm-box hm-l1"></i><i class="hm-box hm-l2"></i><i class="hm-box hm-l3"></i><i class="hm-box hm-l4"></i><i class="hm-box hm-l5"></i>
+          <span>多</span>
+        </div>
+      </div>
+    `;
+    bindTooltips(container);
+  }
+
+  // --- 4. 24-Hour Spending Rhythm Bar Chart (by frequency for true circadian rhythm) ---
+  function renderHourlyChart(container, hourlyAmounts, hourlyCounts) {
+    const W = 540, H = 165;
+    const padL = 12, padR = 12, padT = 16, padB = 26;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxV = Math.max(1, ...hourlyCounts);
+    const step = plotW / 24;
+    const barW = Math.max(8, step - 4);
+
+    const bars = hourlyCounts.map((cnt, h) => {
+      const amt = hourlyAmounts[h] || 0;
+      const bh = (cnt / maxV) * plotH;
+      const x = padL + h * step + (step - barW) / 2;
+      const y = padT + plotH - bh;
+      const isNight = h >= 22 || h < 4;
+      const tip = escHtml(`<div class="tip-title">${String(h).padStart(2, '0')}:00 – ${String(h).padStart(2, '0')}:59</div><div class="tip-row">消费频次：<b>${cnt} 笔</b>${isNight ? ' · 🌙 深夜时段' : ''}</div><div class="tip-row">累计金额：<b>${fmtMoney(amt)}</b></div>`);
+      return `
+        <g data-tip="${tip}">
+          <rect x="${padL + h * step}" y="${padT}" width="${step}" height="${plotH}" fill="transparent" />
+          <rect x="${x}" y="${y}" width="${barW}" height="${Math.max(2, bh)}" rx="3" fill="${isNight ? '#8B5CF6' : '#4F46E5'}" opacity="${cnt > 0 ? 0.88 : 0.14}" />
+          ${h % 3 === 0 ? `<text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" class="chart-axis-text">${h}时</text>` : ''}
+        </g>
+      `;
+    }).join('');
+
+    container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="bl-svg-chart">${bars}</svg>`;
+    bindTooltips(container);
+  }
+
+  // --- 5. High-DPI 2026 Annual Bill Poster Studio (Canvas 2x Export) ---
+  const POSTER_THEMES = {
+    ivory: {
+      name: '极简杂志白',
+      bgTop: '#FAF8F4',
+      bgBot: '#EFECE4',
+      cardBg: '#FFFFFF',
+      cardBorder: 'rgba(15, 23, 42, 0.08)',
+      ink: '#0F172A',
+      subInk: '#64748B',
+      accent: '#E11D48',
+      accentSoft: 'rgba(225, 29, 72, 0.10)',
+      green: '#059669',
+      tagBg: '#0F172A',
+      tagInk: '#FFFFFF',
+      barTrack: '#E2E8F0',
+      hmColors: ['#EAE7DF', '#FECDD3', '#FDA4AF', '#FB7185', '#E11D48', '#9F1239']
+    },
+    obsidian: {
+      name: '暗夜霓虹黑',
+      bgTop: '#0B1020',
+      bgBot: '#131A30',
+      cardBg: 'rgba(255, 255, 255, 0.05)',
+      cardBorder: 'rgba(255, 255, 255, 0.11)',
+      ink: '#F8FAFC',
+      subInk: '#94A3B8',
+      accent: '#F43F5E',
+      accentSoft: 'rgba(244, 63, 94, 0.18)',
+      green: '#34D399',
+      tagBg: '#6366F1',
+      tagInk: '#FFFFFF',
+      barTrack: 'rgba(255,255,255,0.10)',
+      hmColors: ['rgba(255,255,255,0.06)', '#312E81', '#4F46E5', '#818CF8', '#F43F5E', '#FB7185']
+    },
+    matcha: {
+      name: '森系攒钱绿',
+      bgTop: '#F0F7F4',
+      bgBot: '#E1EFE8',
+      cardBg: '#FFFFFF',
+      cardBorder: 'rgba(6, 78, 59, 0.10)',
+      ink: '#064E3B',
+      subInk: '#4B7266',
+      accent: '#059669',
+      accentSoft: 'rgba(5, 150, 105, 0.11)',
+      green: '#047857',
+      tagBg: '#065F46',
+      tagInk: '#ECFDF5',
+      barTrack: '#D1E7DD',
+      hmColors: ['#E2EFE9', '#A7F3D0', '#6EE7B7', '#34D399', '#059669', '#065F46']
+    }
+  };
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function renderPosterToCanvas(canvas, analytics, opts) {
+    const themeKey = (opts && opts.theme) || 'ivory';
+    const hideAmounts = !!(opts && opts.hideAmounts);
+    const isDemoWatermark = !!(opts && opts.isDemoWatermark);
+    const customTitle = (opts && opts.customTitle) || '我的 2026 年度消费图鉴';
+    const th = POSTER_THEMES[themeKey] || POSTER_THEMES.ivory;
+
+    // Logical canvas 900 x 1560 (rendered at 2x for 1800 x 3120 crisp retina PNG)
+    const W = 900;
+    const H = 1560;
+    const scale = 2;
+    canvas.width = W * scale;
+    canvas.height = H * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+
+    const fontSans = '"PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", -apple-system, sans-serif';
+
+    // Background Gradient
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, th.bgTop);
+    bgGrad.addColorStop(1, th.bgBot);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle decorative ambient orb
+    const orb = ctx.createRadialGradient(W - 120, 120, 20, W - 120, 120, 340);
+    orb.addColorStop(0, th.accentSoft);
+    orb.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = orb;
+    ctx.fillRect(0, 0, W, 520);
+
+    const padX = 52;
+    const innerW = W - padX * 2;
+    let y = 56;
+
+    // Top Eyebrow Pill
+    roundRect(ctx, padX, y, 276, 36, 18);
+    ctx.fillStyle = th.tagBg;
+    ctx.fill();
+    ctx.fillStyle = th.tagInk;
+    ctx.font = `600 15px ${fontSans}`;
+    ctx.fillText('账镜 2026 · 纯本地断网隐私分析', padX + 20, y + 23);
+
+    // Year Stamp Right
+    ctx.fillStyle = th.subInk;
+    ctx.font = `600 16px ${fontSans}`;
+    ctx.textAlign = 'right';
+    ctx.fillText('ANNUAL REPORT 2026', W - padX, y + 24);
+    ctx.textAlign = 'left';
+
+    y += 66;
+    // Main Poster Title
+    ctx.fillStyle = th.ink;
+    ctx.font = `800 42px ${fontSans}`;
+    ctx.fillText(customTitle, padX, y + 36);
+
+    y += 58;
+    // Persona Banner Card
+    const persona = analytics.insights.persona;
+    roundRect(ctx, padX, y, innerW, 118, 22);
+    ctx.fillStyle = th.cardBg;
+    ctx.fill();
+    ctx.strokeStyle = th.cardBorder;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = th.accent;
+    ctx.font = `700 15px ${fontSans}`;
+    ctx.fillText(`年度消费人格 · ${persona.badge}`, padX + 28, y + 34);
+
+    ctx.fillStyle = th.ink;
+    ctx.font = `800 28px ${fontSans}`;
+    ctx.fillText(persona.title, padX + 28, y + 72);
+
+    ctx.fillStyle = th.subInk;
+    ctx.font = `400 15px ${fontSans}`;
+    ctx.fillText(persona.summary.slice(0, 42), padX + 28, y + 100);
+
+    y += 140;
+    // 3 KPI Summary Cards
+    const gap = 18;
+    const kpiW = (innerW - gap * 2) / 3;
+    const kpis = [
+      { label: '全年真实支出', val: fmtMoney(analytics.totalExpense, hideAmounts), sub: `共 ${analytics.expenses.length} 笔消费`, color: th.accent },
+      { label: '日均消费水平', val: fmtMoney(analytics.dailyAvgExpense, hideAmounts), sub: `月均 ${fmtCompact(analytics.monthlyAvgExpense, hideAmounts)}`, color: th.ink },
+      {
+        label: '年度储蓄率',
+        val: analytics.savingsRate !== null ? `${analytics.savingsRate.toFixed(1)}%` : '--',
+        sub: analytics.totalIncome > 0 ? `结余 ${fmtCompact(analytics.netSavings, hideAmounts)}` : '未导入收入流水',
+        color: th.green
+      }
+    ];
+    kpis.forEach((k, idx) => {
+      const kx = padX + idx * (kpiW + gap);
+      roundRect(ctx, kx, y, kpiW, 134, 20);
+      ctx.fillStyle = th.cardBg;
+      ctx.fill();
+      ctx.strokeStyle = th.cardBorder;
+      ctx.stroke();
+
+      ctx.fillStyle = th.subInk;
+      ctx.font = `500 15px ${fontSans}`;
+      ctx.fillText(k.label, kx + 22, y + 34);
+
+      ctx.fillStyle = k.color;
+      ctx.font = `800 27px ${fontSans}`;
+      ctx.fillText(k.val, kx + 22, y + 80);
+
+      ctx.fillStyle = th.subInk;
+      ctx.font = `400 14px ${fontSans}`;
+      ctx.fillText(k.sub, kx + 22, y + 110);
+    });
+
+    y += 156;
+    // Top 5 Categories Horizontal Bars Card
+    roundRect(ctx, padX, y, innerW, 336, 22);
+    ctx.fillStyle = th.cardBg;
+    ctx.fill();
+    ctx.strokeStyle = th.cardBorder;
+    ctx.stroke();
+
+    ctx.fillStyle = th.ink;
+    ctx.font = `700 20px ${fontSans}`;
+    ctx.fillText('钱都花去哪儿了 · Top 5 消费去向', padX + 28, y + 40);
+
+    const topCats = analytics.categories.slice(0, 5);
+    const maxCatAmt = topCats.length ? topCats[0].amount : 1;
+    topCats.forEach((cat, idx) => {
+      const ry = y + 72 + idx * 50;
+      ctx.fillStyle = th.ink;
+      ctx.font = `600 16px ${fontSans}`;
+      ctx.fillText(`${cat.icon} ${cat.name}`, padX + 28, ry + 16);
+
+      ctx.fillStyle = th.subInk;
+      ctx.font = `600 15px ${fontSans}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(`${cat.percent.toFixed(1)}% · ${fmtMoney(cat.amount, hideAmounts)}`, W - padX - 28, ry + 16);
+      ctx.textAlign = 'left';
+
+      const barX = padX + 28;
+      const barY = ry + 26;
+      const barMaxW = innerW - 56;
+      roundRect(ctx, barX, barY, barMaxW, 11, 5.5);
+      ctx.fillStyle = th.barTrack;
+      ctx.fill();
+
+      const fillW = Math.max(12, (cat.amount / maxCatAmt) * barMaxW);
+      roundRect(ctx, barX, barY, fillW, 11, 5.5);
+      ctx.fillStyle = cat.color;
+      ctx.fill();
+    });
+
+    y += 358;
+    // Monthly Mini Bar Sparkline Card
+    roundRect(ctx, padX, y, innerW, 210, 22);
+    ctx.fillStyle = th.cardBg;
+    ctx.fill();
+    ctx.strokeStyle = th.cardBorder;
+    ctx.stroke();
+
+    ctx.fillStyle = th.ink;
+    ctx.font = `700 20px ${fontSans}`;
+    ctx.fillText('月度消费节奏', padX + 28, y + 38);
+
+    if (analytics.peakMonth) {
+      ctx.fillStyle = th.subInk;
+      ctx.font = `500 14px ${fontSans}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(`最费钱月份：${analytics.peakMonth.monthKey}（${fmtCompact(analytics.peakMonth.expense, hideAmounts)}）`, W - padX - 28, y + 38);
+      ctx.textAlign = 'left';
+    }
+
+    const months = analytics.monthly.slice(-12);
+    if (months.length) {
+      const mMax = Math.max(1, ...months.map((m) => m.expense));
+      const mStep = (innerW - 56) / months.length;
+      const mBarW = Math.min(34, mStep * 0.56);
+      months.forEach((m, i) => {
+        const bx = padX + 28 + i * mStep + (mStep - mBarW) / 2;
+        const bh = Math.max(6, (m.expense / mMax) * 102);
+        const by = y + 166 - bh;
+        const isPeak = analytics.peakMonth && m.monthKey === analytics.peakMonth.monthKey;
+        roundRect(ctx, bx, by, mBarW, bh, 6);
+        ctx.fillStyle = isPeak ? th.accent : th.green;
+        ctx.globalAlpha = isPeak ? 0.95 : 0.58;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        ctx.fillStyle = th.subInk;
+        ctx.font = `500 13px ${fontSans}`;
+        ctx.textAlign = 'center';
+        ctx.fillText(m.monthKey.slice(5).replace(/^0/, '') + '月', bx + mBarW / 2, y + 190);
+      });
+      ctx.textAlign = 'left';
+    }
+
+    y += 232;
+    // 2x2 Deep Fun Insights Grid
+    const ins = analytics.insights;
+    const halfW = (innerW - gap) / 2;
+    const insightCards = [
+      {
+        title: '☕ 拿铁因子 · 奶茶咖啡',
+        big: `${ins.latteCount} 杯 · ${fmtCompact(ins.latteTotal, hideAmounts)}`,
+        sub: ins.latteCount > 0 ? `均价 ${fmtMoney(ins.latteAvg, hideAmounts)} / 杯` : '今年戒掉奶茶了吗？太强了'
+      },
+      {
+        title: '⚡ 隐形连续订阅雷达',
+        big: `${ins.subscriptions.length} 项 · ${fmtCompact(ins.totalSubscriptionSpend, hideAmounts)}`,
+        sub: ins.subscriptions[0] ? `最高：${ins.subscriptions[0].merchant.slice(0, 12)}` : '未发现高频连续扣费'
+      },
+      {
+        title: '🌙 深夜消费（22点–04点）',
+        big: `${ins.nightCount} 笔 · ${fmtCompact(ins.nightAmount, hideAmounts)}`,
+        sub: `占全年总消费 ${ins.nightRatio.toFixed(1)}%`
+      },
+      {
+        title: '🏆 年度最爱商户 Top 1',
+        big: analytics.topMerchants[0] ? analytics.topMerchants[0].merchant.slice(0, 11) : '暂无',
+        sub: analytics.topMerchants[0] ? `消费 ${analytics.topMerchants[0].count} 次 · 共 ${fmtCompact(analytics.topMerchants[0].amount, hideAmounts)}` : ''
+      }
+    ];
+
+    insightCards.forEach((ic, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const cx = padX + col * (halfW + gap);
+      const cy = y + row * 124;
+      roundRect(ctx, cx, cy, halfW, 108, 18);
+      ctx.fillStyle = th.cardBg;
+      ctx.fill();
+      ctx.strokeStyle = th.cardBorder;
+      ctx.stroke();
+
+      ctx.fillStyle = th.subInk;
+      ctx.font = `600 15px ${fontSans}`;
+      ctx.fillText(ic.title, cx + 22, cy + 32);
+
+      ctx.fillStyle = th.ink;
+      ctx.font = `800 22px ${fontSans}`;
+      ctx.fillText(ic.big, cx + 22, cy + 68);
+
+      ctx.fillStyle = th.subInk;
+      ctx.font = `400 13.5px ${fontSans}`;
+      ctx.fillText(ic.sub, cx + 22, cy + 93);
+    });
+
+    y += 260;
+    // Compact Mini Heatmap Strip (52 weeks)
+    roundRect(ctx, padX, y, innerW, 132, 20);
+    ctx.fillStyle = th.cardBg;
+    ctx.fill();
+    ctx.strokeStyle = th.cardBorder;
+    ctx.stroke();
+
+    ctx.fillStyle = th.ink;
+    ctx.font = `700 16px ${fontSans}`;
+    ctx.fillText('2026 消费足迹热力图', padX + 24, y + 32);
+
+    const hmYear = analytics.years[0] || 2026;
+    const hmX0 = padX + 24;
+    const hmY0 = y + 46;
+    const hmSize = 10.5;
+    const hmStep = 13.8;
+    const dayStart = new Date(hmYear, 0, 1);
+    const startDow = dayStart.getDay();
+    const hmAmts = Object.values(analytics.dailyMap).map((v) => v.amount).sort((a, b) => a - b);
+    const pVal = (p) => hmAmts.length ? hmAmts[Math.min(hmAmts.length - 1, Math.floor(hmAmts.length * p))] : 100;
+    const thresholds = [pVal(0.25), pVal(0.55), pVal(0.8), pVal(0.93)];
+
+    for (let d = 0; d < 365; d++) {
+      const dt = new Date(hmYear, 0, 1 + d);
+      const col = Math.floor((d + startDow) / 7);
+      if (col >= 53) break;
+      const row = dt.getDay();
+      const pad2 = (v) => String(v).padStart(2, '0');
+      const k = `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+      const amt = analytics.dailyMap[k] ? analytics.dailyMap[k].amount : 0;
+      let lv = 0;
+      if (amt > 0) {
+        if (amt <= thresholds[0]) lv = 1;
+        else if (amt <= thresholds[1]) lv = 2;
+        else if (amt <= thresholds[2]) lv = 3;
+        else if (amt <= thresholds[3]) lv = 4;
+        else lv = 5;
+      }
+      roundRect(ctx, hmX0 + col * hmStep, hmY0 + row * 10.5, hmSize, 8, 2);
+      ctx.fillStyle = th.hmColors[lv];
+      ctx.fill();
+    }
+
+    // Footer Signature
+    ctx.fillStyle = th.subInk;
+    ctx.font = `500 14px ${fontSans}`;
+    ctx.fillText('Generated offline by 账镜 2026 (BillLens) · 零云端上传 · 数据仅留存于本机', padX, H - 36);
+    if (isDemoWatermark) {
+      ctx.fillStyle = th.accent;
+      ctx.font = `700 14px ${fontSans}`;
+      ctx.textAlign = 'right';
+      ctx.fillText('体验版预览 · 升级 Pro 导出无水印版', W - padX, H - 36);
+      ctx.textAlign = 'left';
+    } else {
+      ctx.fillStyle = th.subInk;
+      ctx.font = `600 14px ${fontSans}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(hideAmounts ? '已开启隐私脱敏模式 🔒' : 'BillLens Pro', W - padX, H - 36);
+      ctx.textAlign = 'left';
+    }
+  }
+
+  global.BillLensCharts = {
+    POSTER_THEMES,
+    fmtMoney,
+    fmtCompact,
+    renderMonthlyChart,
+    renderCategoryDonut,
+    renderHeatmap,
+    renderHourlyChart,
+    renderPosterToCanvas
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
+/* === demo-app.js === */
+/* ==========================================================================
+   BillLens 2026 — Dedicated Public Demo Controller (Anti-Freeload Build)
+   Physically excludes Pro Excel/CSV export, real-bill full dashboard rendering,
+   multi-file merge, custom rules persistence, and watermark-free HD poster PNG.
+   Allows: (1) Full interactive exploration of 2026 simulated bill dashboard,
+           (2) Offline single-file real bill compatibility & zero-mojibake check.
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const PURCHASE_CONFIG = window.__BILLLENS_PURCHASE_CONFIG__ || {
+    priceNow: '9.9',
+    priceOld: '19.9',
+    mianbaoduoUrl: 'https://mbd.pub/o/bread/REPLACE_WITH_YOUR_PRODUCT_ID',
+    afdianUrl: '',
+    xianyuHint: '也可在闲鱼搜索「账镜2026」拍下自动发货'
+  };
+
+  const IO = window.BillLensIO;
+  const Engine = window.BillLensEngine;
+  const Charts = window.BillLensCharts;
+  const THEME_STORAGE_KEY = 'billlens_2026_ui_theme_v1';
+
+  const state = {
+    demoTxs: [],
+    activeTab: 'overview',
+    filters: { year: '2026', month: 'all', source: 'all', excludeTransfers: true, excludeClosedAndRefunds: true },
+    txTable: { search: '', category: 'all', direction: 'all', sortBy: 'time-desc', page: 1, pageSize: 20 },
+    poster: { theme: 'ivory', hideAmounts: false, customTitle: '我的 2026 年度消费图鉴（演示）' },
+    budgetCuts: {},
+    analytics: null
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('bl-toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  function initTheme() {
+    let saved = 'light';
+    try { saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light'; } catch (_) {}
+    document.documentElement.setAttribute('data-theme', saved);
+    $('btn-theme').textContent = saved === 'dark' ? '☀️' : '🌙';
+  }
+
+  function toggleTheme() {
+    const next = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (_) {}
+    $('btn-theme').textContent = next === 'dark' ? '☀️' : '🌙';
+  }
+
+  function openModal(id) { $(id).classList.remove('hidden'); }
+  function closeModal(id) { $(id).classList.add('hidden'); }
+
+  function openUpgradeModal(featureTitle, customDesc) {
+    $('upgrade-title').textContent = featureTitle ? `解锁「${featureTitle}」` : '获取 账镜 2026 · Pro 永久离线完整版';
+    $('upgrade-desc').textContent = customDesc || '公开在线体验版仅含模拟账单演示与格式验真，不包含完整导出/真账单全量分析引擎。9.9 元一次买断永久离线 Pro 单文件版，拔网线可用！';
+    $('upgrade-price-now').textContent = `¥${PURCHASE_CONFIG.priceNow}`;
+    $('upgrade-price-old').textContent = `原价 ¥${PURCHASE_CONFIG.priceOld}`;
+
+    const mbdBtn = $('upgrade-btn-mbd');
+    if (PURCHASE_CONFIG.mianbaoduoUrl && !PURCHASE_CONFIG.mianbaoduoUrl.includes('REPLACE_WITH')) {
+      mbdBtn.href = PURCHASE_CONFIG.mianbaoduoUrl;
+      mbdBtn.onclick = null;
+    } else {
+      mbdBtn.href = '#';
+      mbdBtn.onclick = (e) => {
+        e.preventDefault();
+        showToast('提示：请按发布清单绑定你的面包多链接，或通过闲鱼拍下自动发货');
+      };
+    }
+
+    const afdBtn = $('upgrade-btn-afd');
+    if (PURCHASE_CONFIG.afdianUrl) {
+      afdBtn.href = PURCHASE_CONFIG.afdianUrl;
+      afdBtn.classList.remove('hidden');
+    } else {
+      afdBtn.classList.add('hidden');
+    }
+    $('upgrade-xianyu-hint').textContent = PURCHASE_CONFIG.xianyuHint;
+    openModal('modal-upgrade');
+  }
+
+  // Real bill compatibility verifier (ONLY verifies format/encoding & previews top 6 rows; never loads full Pro dashboard)
+  async function verifyRealBillCompatibility(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    const file = files[0];
+    try {
+      const buf = await file.arrayBuffer();
+      const parsed = await IO.readTabularFile(file.name, buf);
+      const res = Engine.autoParseBillRows(parsed.rows, file.name, []);
+
+      if (res.needsMapping) {
+        openUpgradeModal(
+          '自定义银行卡 / 通用表格万能映射',
+          `已本地离线读取「${file.name}」（共 ${parsed.rows.length} 行，0 网络请求）。自定义银行卡列映射与合并分析功能仅包含在 9.9 元 Pro 离线完整版中。`
+        );
+        return;
+      }
+
+      const txs = res.transactions || [];
+      const noiseCnt = txs.filter((t) => t.isTransfer || t.isClosed || t.isRefund).length;
+      const srcLabel = res.source === 'wechat' ? '微信支付官方账单' : (res.source === 'alipay' ? '支付宝官方账单' : '通用账单');
+      const encLabel = parsed.encoding === 'gb18030' ? '已自动修复支付宝 GBK 乱码' : (parsed.format === 'xlsx' ? '已零依赖直读原生 .xlsx' : 'UTF-8 无乱码解析');
+      const sampleRows = txs.slice(0, 6).map((t) => {
+        const cat = Engine.CATEGORY_MAP[t.categoryId] || Engine.CATEGORY_MAP.other;
+        return `<tr>
+          <td class="num" style="white-space:nowrap">${esc(t.iso.slice(0, 16))}</td>
+          <td>${esc(t.merchant.slice(0, 14))}</td>
+          <td>${t.direction === 'income' ? '💰 收入' : `${cat.icon} ${cat.name}`}</td>
+          <td class="num" style="font-weight:700">${t.direction === 'income' ? '+' : '-'}¥${t.amount.toFixed(2)}</td>
+        </tr>`;
+      }).join('');
+
+      let box = $('modal-verify-bill');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'modal-verify-bill';
+        box.className = 'modal-backdrop hidden';
+        document.body.appendChild(box);
+        box.addEventListener('click', (e) => { if (e.target === box) box.classList.add('hidden'); });
+      }
+      box.innerHTML = `
+        <div class="modal-box" style="max-width:660px">
+          <div class="modal-head">
+            <h3>✅ 本地格式验真通过（100% 兼容，0 网络请求）</h3>
+            <button type="button" class="close-x" id="close-verify-x">×</button>
+          </div>
+          <div class="guide-step" style="background:var(--emerald-soft);border-color:color-mix(in srgb,var(--emerald) 30%,transparent)">
+            <div style="font-size:14px;font-weight:700;color:var(--emerald);margin-bottom:4px">
+              文件「${esc(file.name)}」识别为：${srcLabel}（${encLabel}）
+            </div>
+            <div style="font-size:13px;color:var(--ink-secondary)">
+              共成功解析 <b>${txs.length}</b> 笔流水 · 自动侦测到 <b>${noiseCnt}</b> 笔转账/理财/退款噪音${files.length > 1 ? `（你选择了 ${files.length} 个文件，Pro 版支持全部一次叠加并按订单号自动去重）` : ''}
+            </div>
+          </div>
+          <div style="font-size:13px;font-weight:700;margin:12px 0 8px;color:var(--ink-secondary)">前 ${Math.min(6, txs.length)} 笔解析效果抽样预览（零乱码）：</div>
+          <div class="table-wrap" style="margin-bottom:16px">
+            <table class="tx-table">
+              <thead><tr><th>时间</th><th>交易对方</th><th>智能分类</th><th>金额</th></tr></thead>
+              <tbody>${sampleRows || '<tr><td colspan="4" style="text-align:center">未发现有效明细行</td></tr>'}</tbody>
+            </table>
+          </div>
+          <div style="padding:14px 16px;border-radius:12px;background:var(--surface-subtle);font-size:13.5px;color:var(--ink-secondary);margin-bottom:16px">
+            <b>说明：</b>公开在线体验版仅用于确认账单格式 100% 兼容与浏览演示大屏。升级 <b>¥${PURCHASE_CONFIG.priceNow} Pro 永久离线单文件版</b> 即可对你的全部真实微信+支付宝账单生成完整年度可视化大屏、365 天热力图、隐形订阅体检、2x 无水印长图与标准 Excel 报表！
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn" id="verify-try-demo">先玩 2026 模拟大屏</button>
+            <button type="button" class="btn btn-rose" id="verify-go-pro">¥${PURCHASE_CONFIG.priceNow} 获取 Pro 离线完整版</button>
+          </div>
+        </div>
+      `;
+      box.classList.remove('hidden');
+      $('close-verify-x').onclick = () => box.classList.add('hidden');
+      $('verify-try-demo').onclick = () => { box.classList.add('hidden'); loadDemoData(); };
+      $('verify-go-pro').onclick = () => { box.classList.add('hidden'); openUpgradeModal('分析我的真实全年账单'); };
+    } catch (err) {
+      showToast(`读取 ${file.name} 失败：${err.message || err}`);
+    }
+  }
+
+  function loadDemoData() {
+    state.demoTxs = Engine.generateDemoTransactions();
+    $('hero-view').classList.add('hidden');
+    $('dashboard-view').classList.remove('hidden');
+    $('btn-clear-data').classList.remove('hidden');
+    recomputeAndRender();
+    showToast('✨ 已加载 2026 模拟账单体验大屏（真实账单支持拖入验真）');
+  }
+
+  function recomputeAndRender() {
+    state.analytics = Engine.computeAnalytics(state.demoTxs, state.filters);
+    const banner = $('top-context-banner');
+    banner.classList.remove('hidden');
+    banner.innerHTML = `
+      <div class="demo-banner-text">
+        ✨ 当前为 <b>免费在线体验版（2026 模拟账单）</b> · 可随时拖入 1 份自己的微信/支付宝账单做「格式零乱码验真」，获取 <b>¥${PURCHASE_CONFIG.priceNow} Pro 永久离线版</b> 分析全部真实账单并导出长图/Excel。
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-sm" id="banner-verify-btn">拖入我的账单验真格式</button>
+        <button type="button" class="btn btn-sm btn-rose" id="banner-pro-btn">¥${PURCHASE_CONFIG.priceNow} 获取 Pro 离线版</button>
+      </div>
+    `;
+    $('banner-verify-btn').onclick = () => $('file-input').click();
+    $('banner-pro-btn').onclick = () => openUpgradeModal();
+
+    const a = state.analytics;
+    $('filter-year').innerHTML = `<option value="2026">2026 年（演示）</option>`;
+    $('filter-month').innerHTML = `<option value="all">全部月份 (${a.months.length}个月)</option>` +
+      a.months.map((m) => `<option value="${m}" ${state.filters.month === m ? 'selected' : ''}>${m}</option>`).join('');
+    $('filter-source').value = state.filters.source;
+    $('chk-exclude-transfers').checked = state.filters.excludeTransfers;
+    $('chk-exclude-closed').checked = state.filters.excludeClosedAndRefunds;
+    $('noise-badge').textContent = `已自动净化 ${a.excludedTransferCount + a.excludedClosedCount} 笔干扰流水`;
+
+    renderActiveTab();
+  }
+
+  function switchTab(tab) {
+    state.activeTab = tab;
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === tab));
+    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('hidden', p.id !== `panel-${tab}`));
+    renderActiveTab();
+  }
+
+  function renderActiveTab() {
+    if (!state.analytics) return;
+    if (state.activeTab === 'overview') renderOverview();
+    else if (state.activeTab === 'insights') renderInsights();
+    else if (state.activeTab === 'poster') renderPoster();
+    else if (state.activeTab === 'transactions') renderTransactions();
+    else if (state.activeTab === 'budget') renderBudget();
+  }
+
+  function renderOverview() {
+    const a = state.analytics;
+    const topSingle = a.topExpenses[0];
+    $('kpi-grid').innerHTML = `
+      <div class="card kpi-card"><div class="kpi-label"><span>真实总支出</span><span>💸</span></div><div class="kpi-value expense num">${Charts.fmtMoney(a.totalExpense)}</div><div class="kpi-meta"><span>日均 ${Charts.fmtMoney(a.dailyAvgExpense)}</span><span>·</span><span>月均 ${Charts.fmtCompact(a.monthlyAvgExpense)}</span></div></div>
+      <div class="card kpi-card"><div class="kpi-label"><span>真实总收入</span><span>💰</span></div><div class="kpi-value income num">${Charts.fmtMoney(a.totalIncome)}</div><div class="kpi-meta"><span>${a.incomes.length} 笔入账</span><span>·</span><span>月均 ${Charts.fmtCompact(a.totalIncome / a.activeMonths)}</span></div></div>
+      <div class="card kpi-card"><div class="kpi-label"><span>净结余 / 储蓄率</span><span class="badge badge-green">攒钱高手</span></div><div class="kpi-value num" style="color:var(--emerald)">+${Charts.fmtMoney(a.netSavings)}</div><div class="kpi-meta"><span>储蓄率 ${a.savingsRate.toFixed(1)}%</span></div></div>
+      <div class="card kpi-card"><div class="kpi-label"><span>有效消费笔数</span><span>🧾</span></div><div class="kpi-value num">${a.expenses.length} <span style="font-size:15px;font-weight:600;color:var(--ink-muted)">笔</span></div><div class="kpi-meta"><span>${topSingle ? `最大单笔 ${Charts.fmtCompact(topSingle.amount)}（${esc(topSingle.merchant.slice(0, 8))}）` : ''}</span></div></div>
+    `;
+    Charts.renderMonthlyChart($('chart-monthly'), a.monthly);
+    Charts.renderCategoryDonut($('chart-donut'), a.categories, a.totalExpense, (catId) => {
+      state.txTable.category = catId;
+      state.txTable.page = 1;
+      switchTab('transactions');
+    });
+    Charts.renderHeatmap($('chart-heatmap'), a.dailyMap, 2026);
+
+    const maxMerch = a.topMerchants.length ? a.topMerchants[0].amount : 1;
+    $('top-merchants-list').innerHTML = a.topMerchants.slice(0, 8).map((m, idx) => {
+      const cat = Engine.CATEGORY_MAP[m.categoryId] || Engine.CATEGORY_MAP.other;
+      return `<div class="rank-item"><div class="rank-num">${idx + 1}</div><div class="rank-main"><div class="rank-name">${esc(m.merchant)}</div><div class="rank-sub">${cat.icon} ${cat.name} · 消费 ${m.count} 次</div><div class="bar-meter"><div class="bar-meter-fill" style="width:${Math.max(6, (m.amount / maxMerch) * 100).toFixed(1)}%;background:${cat.color}"></div></div></div><div class="rank-amt num">${Charts.fmtMoney(m.amount)}</div></div>`;
+    }).join('');
+
+    const srcItems = [
+      { label: '微信支付', color: '#07C160', ...a.bySource.wechat },
+      { label: '支付宝', color: '#1677FF', ...a.bySource.alipay }
+    ].filter((x) => x.amount > 0);
+    $('platform-breakdown').innerHTML = srcItems.map((s) => {
+      const pct = a.totalExpense > 0 ? (s.amount / a.totalExpense) * 100 : 0;
+      return `<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:5px"><span>${s.label} (${s.count}笔)</span><span class="num">${Charts.fmtMoney(s.amount)} · ${pct.toFixed(1)}%</span></div><div class="bar-meter" style="height:9px"><div class="bar-meter-fill" style="width:${pct.toFixed(1)}%;background:${s.color}"></div></div></div>`;
+    }).join('');
+
+    $('top-single-list').innerHTML = (a.topDistinctExpenses || a.topExpenses).slice(0, 6).map((tx, idx) => {
+      const cat = Engine.CATEGORY_MAP[tx.categoryId] || Engine.CATEGORY_MAP.other;
+      const repNote = tx.repeatCount > 1 ? ` · 同额×${tx.repeatCount}笔` : '';
+      return `<div class="rank-item"><div class="rank-num">${idx + 1}</div><div class="rank-main"><div class="rank-name">${esc(tx.merchant)}</div><div class="rank-sub">${tx.dateStr} · ${cat.icon} ${esc(tx.product.slice(0, 18))}${repNote}</div></div><div class="rank-amt num" style="color:var(--rose)">${Charts.fmtMoney(tx.amount)}</div></div>`;
+    }).join('');
+  }
+
+  function renderInsights() {
+    const ins = state.analytics.insights;
+    $('persona-card').innerHTML = `
+      <div>
+        <div class="persona-badge">演示样本消费人格 · ${esc(ins.persona.badge)}</div>
+        <h2 class="persona-title">${esc(ins.persona.title)}</h2>
+        <p class="persona-summary">${esc(ins.persona.summary)}</p>
+      </div>
+      <button type="button" class="btn btn-rose" id="btn-go-poster">🖼️ 预览 2026 年度长图</button>
+    `;
+    $('btn-go-poster').onclick = () => switchTab('poster');
+    $('insights-body').innerHTML = `
+      <div class="grid-equal-2">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">⚡ 隐形连续订阅侦探（演示样本）</h3><span class="badge badge-amber">已发现 ${ins.subscriptions.length} 项 · 年耗 ${Charts.fmtCompact(ins.totalSubscriptionSpend)}</span></div>
+          <div class="rank-list">${ins.subscriptions.map((sub, i) => `<div class="rank-item"><div class="rank-num">${i + 1}</div><div class="rank-main"><div class="rank-name">${esc(sub.merchant)}</div><div class="rank-sub">扣费 ${sub.count} 次（跨 ${sub.months} 个月）· 年化 ${Charts.fmtCompact(sub.annualized)}</div></div><div class="rank-amt num" style="color:var(--amber)">${Charts.fmtMoney(sub.totalAmount)}</div></div>`).join('')}</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">☕ 拿铁因子 & 🌙 深夜消费审计</h3></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+            <div style="padding:14px;border-radius:12px;background:var(--amber-soft)"><div style="font-size:12.5px;font-weight:700;color:var(--amber)">奶茶咖啡总计</div><div class="num" style="font-size:24px;font-weight:900;margin:4px 0">${Charts.fmtMoney(ins.latteTotal)}</div><div style="font-size:12px;color:var(--ink-secondary)">共喝了 <b>${ins.latteCount}</b> 杯</div></div>
+            <div style="padding:14px;border-radius:12px;background:var(--accent-soft)"><div style="font-size:12.5px;font-weight:700;color:var(--accent)">深夜消费（22点–04点）</div><div class="num" style="font-size:24px;font-weight:900;margin:4px 0">${Charts.fmtMoney(ins.nightAmount)}</div><div style="font-size:12px;color:var(--ink-secondary)">共 <b>${ins.nightCount}</b> 笔（占 ${ins.nightRatio.toFixed(1)}%）</div></div>
+          </div>
+          <div id="chart-hourly"></div>
+        </div>
+      </div>
+    `;
+    Charts.renderHourlyChart($('chart-hourly'), ins.hourlyAmounts, ins.hourlyCounts);
+  }
+
+  function renderPoster() {
+    document.querySelectorAll('.theme-chip').forEach((btn) => btn.classList.toggle('active', btn.getAttribute('data-poster-theme') === state.poster.theme));
+    $('poster-title-input').value = state.poster.customTitle;
+    $('poster-hide-amounts').checked = state.poster.hideAmounts;
+    Charts.renderPosterToCanvas($('poster-canvas'), state.analytics, {
+      theme: state.poster.theme,
+      hideAmounts: state.poster.hideAmounts,
+      customTitle: state.poster.customTitle,
+      isDemoWatermark: true
+    });
+  }
+
+  function renderTransactions() {
+    const a = state.analytics;
+    $('tx-filter-cat').innerHTML = `<option value="all">全部分类</option>` + Engine.CATEGORIES.map((c) => `<option value="${c.id}" ${state.txTable.category === c.id ? 'selected' : ''}>${c.icon} ${c.name}</option>`).join('');
+    const q = state.txTable.search.trim().toLowerCase();
+    const list = a.filtered.filter((tx) => {
+      if (state.txTable.category !== 'all' && tx.categoryId !== state.txTable.category) return false;
+      if (state.txTable.direction !== 'all' && tx.direction !== state.txTable.direction) return false;
+      if (q && !`${tx.merchant} ${tx.product} ${tx.dateStr}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const totalPages = Math.max(1, Math.ceil(list.length / state.txTable.pageSize));
+    state.txTable.page = Math.min(state.txTable.page, totalPages);
+    const pageRows = list.slice((state.txTable.page - 1) * state.txTable.pageSize, state.txTable.page * state.txTable.pageSize);
+    $('tx-tbody').innerHTML = pageRows.map((tx) => {
+      const cat = Engine.CATEGORY_MAP[tx.categoryId] || Engine.CATEGORY_MAP.other;
+      return `<tr><td class="num">${esc(tx.iso.slice(0, 16))}</td><td><span class="src-tag ${tx.source === 'wechat' ? 'src-wechat' : 'src-alipay'}">${tx.source === 'wechat' ? '微信' : '支付宝'}</span></td><td><div style="font-weight:600">${esc(tx.merchant)}</div><div style="font-size:12px;color:var(--ink-muted)">${esc(tx.product.slice(0, 28))}</div></td><td>${tx.direction === 'income' ? '💰 收入' : `${cat.icon} ${cat.name}`}</td><td class="num" style="font-weight:800">${tx.direction === 'income' ? '+' : '-'}${Charts.fmtMoney(tx.amount)}</td><td><span class="card-sub">演示样本</span></td></tr>`;
+    }).join('');
+    $('tx-page-info').textContent = `演示流水共 ${list.length} 条 · 第 ${state.txTable.page} / ${totalPages} 页`;
+    $('tx-prev').disabled = state.txTable.page <= 1;
+    $('tx-next').disabled = state.txTable.page >= totalPages;
+    $('custom-rules-list').innerHTML = '<div style="font-size:13px;color:var(--ink-muted);padding:8px 0">自定义分类关键词规则库 & 本地永久记忆属于 Pro 永久离线版专属功能。</div>';
+  }
+
+  function renderBudget() {
+    const a = state.analytics;
+    let totalSaved = 0, totalBase = 0;
+    const rows = a.categories.map((cat) => {
+      const cut = state.budgetCuts[cat.id] !== undefined ? state.budgetCuts[cat.id] : 15;
+      state.budgetCuts[cat.id] = cut;
+      const base = cat.monthlyAvg * 12;
+      const saved = base * (cut / 100);
+      totalBase += base; totalSaved += saved;
+      return `<div class="budget-row"><div><div style="font-weight:700">${cat.icon} ${cat.name}</div><div style="font-size:12px;color:var(--ink-muted)">月均 ${Charts.fmtCompact(cat.monthlyAvg)}</div></div><div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>模拟削减</span><b>-${cut}%</b></div><input type="range" min="0" max="60" step="5" value="${cut}" class="budget-slider" data-budget-cat="${cat.id}" /></div><div style="text-align:right"><div style="font-size:11.5px;color:var(--ink-muted)">目标月预算</div><div class="num" style="font-weight:800">${Charts.fmtMoney((base - saved) / 12)}</div></div><div style="text-align:right"><div style="font-size:11.5px;color:var(--emerald)">全年多攒</div><div class="num" style="font-weight:800;color:var(--emerald)">+${Charts.fmtCompact(saved)}</div></div></div>`;
+    }).join('');
+    $('budget-summary').innerHTML = `<div class="kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px"><div class="card kpi-card"><div class="kpi-label"><span>2027 预计多攒（演示）</span><span>🎯</span></div><div class="kpi-value income num">+${Charts.fmtMoney(totalSaved)}</div></div><div class="card kpi-card"><div class="kpi-label"><span>2027 目标预算</span><span>📐</span></div><div class="kpi-value num">${Charts.fmtMoney(totalBase - totalSaved)}</div></div><div class="card kpi-card"><div class="kpi-label"><span>导出预算表</span><span>📊</span></div><div style="margin-top:10px"><button type="button" class="btn btn-rose btn-sm" id="budget-pro-cta">升级 Pro 用真账单测算导出</button></div></div></div>`;
+    $('budget-pro-cta').onclick = () => openUpgradeModal('2027 真实账单预算测算与 Excel 导出');
+    $('budget-sliders-wrap').innerHTML = rows;
+    $('budget-sliders-wrap').querySelectorAll('.budget-slider').forEach((sl) => {
+      sl.oninput = () => { state.budgetCuts[sl.getAttribute('data-budget-cat')] = parseInt(sl.value, 10); renderBudget(); };
+    });
+  }
+
+  function init() {
+    initTheme();
+    $('edition-badge').textContent = '免费在线体验版';
+    $('edition-badge').className = 'edition-pill demo';
+    $('new-rule-cat').innerHTML = Engine.CATEGORIES.map((c) => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+
+    $('btn-theme').onclick = toggleTheme;
+    $('btn-privacy').onclick = () => openModal('modal-privacy');
+    $('btn-guide').onclick = () => openModal('modal-guide');
+    $('hero-guide-btn').onclick = () => openModal('modal-guide');
+    $('btn-top-upload').onclick = () => $('file-input').click();
+    $('btn-top-upgrade').onclick = () => openUpgradeModal();
+    $('btn-clear-data').onclick = () => { $('hero-view').classList.remove('hidden'); $('dashboard-view').classList.add('hidden'); $('btn-clear-data').classList.add('hidden'); };
+
+    const dz = $('dropzone');
+    const fi = $('file-input');
+    dz.onclick = () => fi.click();
+    dz.ondragover = (e) => { e.preventDefault(); dz.classList.add('drag-over'); };
+    dz.ondragleave = () => dz.classList.remove('drag-over');
+    dz.ondrop = (e) => { e.preventDefault(); dz.classList.remove('drag-over'); verifyRealBillCompatibility(e.dataTransfer.files); };
+    fi.onchange = (e) => { verifyRealBillCompatibility(e.target.files); fi.value = ''; };
+    $('btn-load-demo').onclick = loadDemoData;
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => { btn.onclick = () => switchTab(btn.getAttribute('data-tab')); });
+    $('filter-month').onchange = (e) => { state.filters.month = e.target.value; recomputeAndRender(); };
+    $('filter-source').onchange = (e) => { state.filters.source = e.target.value; recomputeAndRender(); };
+    $('chk-exclude-transfers').onchange = (e) => { state.filters.excludeTransfers = e.target.checked; recomputeAndRender(); };
+    $('chk-exclude-closed').onchange = (e) => { state.filters.excludeClosedAndRefunds = e.target.checked; recomputeAndRender(); };
+
+    document.querySelectorAll('.theme-chip').forEach((btn) => { btn.onclick = () => { state.poster.theme = btn.getAttribute('data-poster-theme'); renderPoster(); }; });
+    $('poster-title-input').oninput = (e) => { state.poster.customTitle = e.target.value || '我的 2026 年度消费图鉴（演示）'; renderPoster(); };
+    $('poster-hide-amounts').onchange = (e) => { state.poster.hideAmounts = e.target.checked; renderPoster(); };
+    $('btn-export-poster').onclick = () => openUpgradeModal('导出 2x 无水印高清年度长图 (.png)');
+    $('btn-export-xlsx').onclick = () => openUpgradeModal('导出标准多工作表 Excel (.xlsx)');
+    $('btn-export-csv').onclick = () => openUpgradeModal('导出 UTF-8 防乱码 CSV');
+    $('btn-export-budget').onclick = () => openUpgradeModal('导出 2027 预算规划表 (.xlsx)');
+    $('btn-add-rule').onclick = () => openUpgradeModal('自定义分类规则库');
+
+    $('tx-search').oninput = (e) => { state.txTable.search = e.target.value; state.txTable.page = 1; renderTransactions(); };
+    $('tx-filter-cat').onchange = (e) => { state.txTable.category = e.target.value; state.txTable.page = 1; renderTransactions(); };
+    $('tx-filter-dir').onchange = (e) => { state.txTable.direction = e.target.value; state.txTable.page = 1; renderTransactions(); };
+    $('tx-prev').onclick = () => { if (state.txTable.page > 1) { state.txTable.page--; renderTransactions(); } };
+    $('tx-next').onclick = () => { state.txTable.page++; renderTransactions(); };
+
+    document.querySelectorAll('[data-close-modal]').forEach((el) => { el.onclick = () => closeModal(el.getAttribute('data-close-modal')); });
+    document.querySelectorAll('.modal-backdrop').forEach((bg) => { bg.onclick = (e) => { if (e.target === bg) bg.classList.add('hidden'); }; });
+
+    window.__BILLLENS_API__ = { loadDemoData, switchTab };
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+
+  </script>
+</body>
+</html>
