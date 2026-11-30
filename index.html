@@ -1509,7 +1509,10 @@ table.tx-table {
         <a id="upgrade-btn-mbd" href="#" target="_blank" rel="noopener" class="btn btn-rose" style="padding:12px;font-size:15px">
           ⚡ 立即前往面包多获取（微信/支付宝自动发货）
         </a>
-        <a id="upgrade-btn-afd" href="#" target="_blank" rel="noopener" class="btn btn-accent hidden" style="padding:11px;font-size:14.5px">
+        <a id="upgrade-btn-xianyu" href="#" target="_blank" rel="noopener" class="btn btn-accent hidden" style="padding:11px;font-size:14.5px">
+          🐟 或前往闲鱼拍下（同样 9.9 元自动发货）
+        </a>
+        <a id="upgrade-btn-afd" href="#" target="_blank" rel="noopener" class="btn hidden" style="padding:11px;font-size:14px">
           💜 前往爱发电支持并自动领取
         </a>
         <div id="upgrade-xianyu-hint" style="font-size:12.5px;color:var(--ink-muted);padding-top:4px"></div>
@@ -1520,7 +1523,7 @@ table.tx-table {
   <div id="bl-toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-window.__BILLLENS_PURCHASE_CONFIG__ = {"priceNow":"9.9","priceOld":"19.9","mianbaoduoUrl":"https://mbd.pub/o/bread/YZaWmptuZw==","afdianUrl":"","xianyuHint":"也可在闲鱼主页搜索「账镜2026」拍下自动发货"};
+window.__BILLLENS_PURCHASE_CONFIG__ = {"priceNow":"9.9","priceOld":"19.9","mianbaoduoUrl":"https://mbd.pub/o/bread/YZaWmptuZw==","afdianUrl":"","xianyuHint":"闲鱼口令：复制「dozu67D4AIb」打开闲鱼也可直达","xianyuUrl":"https://m.tb.cn/h.jJKMfnt?tk=dozu67D4AIb"};
   </script>
   <script>
 /* === xlsx-engine.js === */
@@ -3819,6 +3822,16 @@ window.__BILLLENS_PURCHASE_CONFIG__ = {"priceNow":"9.9","priceOld":"19.9","mianb
         e.preventDefault();
         showToast('提示：请按发布清单绑定你的面包多链接，或通过闲鱼拍下自动发货');
       };
+    }
+
+    const xyBtn = $('upgrade-btn-xianyu');
+    if (xyBtn) {
+      if (PURCHASE_CONFIG.xianyuUrl) {
+        xyBtn.href = PURCHASE_CONFIG.xianyuUrl;
+        xyBtn.classList.remove('hidden');
+      } else {
+        xyBtn.classList.add('hidden');
+      }
     }
 
     const afdBtn = $('upgrade-btn-afd');
